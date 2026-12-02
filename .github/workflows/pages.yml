@@ -40,21 +40,20 @@ jobs:
     steps:
       # Descarga el contenido del repositorio a la máquina virtual
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+
       # Configura el entorno para GitHub Pages
-      # (variables, permisos y metadatos necesarios)
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
+
       # Empaqueta el contenido que será publicado
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
-          # ESTA ES LA LÍNEA IMPORTANTE
           # Se publica únicamente esta carpeta
           path: app/claude
+
       # Envía el artifact al servicio GitHub Pages
       - name: Deploy to GitHub Pages
-        # El id permite acceder a las salidas (outputs) del paso
         id: deployment
-        # Acción oficial de GitHub encargada del despliegue
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

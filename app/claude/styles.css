@@ -344,7 +344,7 @@ button {
     linear-gradient(100deg, rgba(9, 12, 36, 0.5) 40%, var(--bg) 58%),
     linear-gradient(rgba(9, 12, 36, 0.35), rgba(9, 12, 36, 0.35)),
     radial-gradient(ellipse 700px 500px at 10% 100%, rgba(34, 229, 208, 0.14), transparent 60%),
-    url('img/hero-globe.jpg');
+    url('img/hero-globe.webp');
   background-repeat: no-repeat;
   background-position: left center;
   background-size: cover;
@@ -355,7 +355,7 @@ button {
     background:
       linear-gradient(180deg, rgba(9, 12, 36, 0.6) 0%, var(--bg) 70%),
       linear-gradient(rgba(9, 12, 36, 0.4), rgba(9, 12, 36, 0.4)),
-      url('img/hero-globe.jpg');
+      url('img/hero-globe.webp');
     background-repeat: no-repeat;
     background-position: center top;
     background-size: cover;
@@ -393,11 +393,11 @@ button {
 }
 
 .section-photo--objetivo {
-  background-image: url('img/objetivo-puerto.jpg');
+  background-image: url('img/objetivo-puerto.webp');
 }
 
 .section-photo--servicios {
-  background-image: url('img/servicio-proveedores.jpg');
+  background-image: url('img/servicio-proveedores.webp');
 }
 
 @media (max-width: 780px) {

@@ -96,12 +96,12 @@ form.addEventListener('submit', async (e) => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
     formNote.textContent = '¡Gracias! Hemos recibido su mensaje. Nuestro equipo comercial se pondrá en contacto pronto.';
+    window.lintrk('track', { conversion_id: 32733514 });
     form.reset();
   } catch (error) {
     console.error('Error al enviar el formulario:', error);
     formNote.textContent = 'No pudimos enviar su mensaje. Inténtelo de nuevo más tarde.';
   } finally {
     submitButton.disabled = false;
-    window.lintrk('track', { conversion_id: 32733514 });
   }
 });

@@ -232,6 +232,7 @@
 
         status.textContent = "Solicitud enviada. Nos pondremos en contacto contigo.";
         status.style.color = "#22e5d0";
+        window.lintrk('track', { conversion_id: 32733514 });
         form.reset();
       } catch (error) {
         console.error("No se pudo enviar el formulario:", error);
@@ -239,7 +240,6 @@
         status.style.color = "#e56b6f";
       } finally {
         if (submitButton) submitButton.disabled = false;
-        window.lintrk('track', { conversion_id: 32733514 });
       }
     });
   }

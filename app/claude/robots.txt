@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ervienterprise.com.co/sitemap.xml

@@ -36,20 +36,30 @@
   const coverageStatus = document.getElementById('coverageStatus');
   const coverageHelp = document.getElementById('coverageHelp');
   const coverageHelpTitle = document.getElementById('coverageHelpTitle');
+  const coverageUseSearch = document.getElementById('coverageUseSearch');
+  const coverageDestination = document.getElementById('coverageDestination');
 
-  if (coverageControls && filters && search && reset && coverageList && coverageStatus && coverageHelp && coverageHelpTitle) {
+  const normalizeDestination = value => value.normalize('NFC')
+    .replace(/\p{Zs}+/gu, ' ')
+    .trim()
+    .replace(/ *, */g, ', ');
+
+  if (coverageControls && filters && search && reset && coverageList && coverageStatus && coverageHelp && coverageHelpTitle && coverageUseSearch && coverageDestination) {
     const normalize = value => value.normalize('NFD')
       .replace(/\p{M}/gu, '')
       .toLocaleLowerCase('es-CO')
       .replace(/[^\p{L}\p{N}]+/gu, ' ')
       .trim();
     const buttons = filters.querySelectorAll('button[data-region]');
-    const sites = [...coverageList.querySelectorAll('li[data-region]')].map(element => ({
-      element,
-      region: element.dataset.region,
-      keywords: normalize([...element.querySelectorAll('h3, p')].map(label => label.textContent).join(' ')),
-    }));
+    const sites = [...coverageList.querySelectorAll('li[data-region]')].map(element => {
+      const link = element.querySelector('a[href*="destino="]');
+      const destination = link ? new URL(link.href, document.baseURI).searchParams.get('destino') : '';
+      const labels = [...element.querySelectorAll('h3, p')].map(label => label.textContent);
+      return { element, region: element.dataset.region, keywords: normalize([...labels, destination, element.dataset.aliases].join(' ')) };
+    });
+    const destinationPattern = new RegExp(`^(?:${coverageDestination.pattern})$`, 'u');
     let region = 'todas';
+    let destinationSuggestion = '';
 
     function updateDirectory() {
       const terms = normalize(search.value).split(' ').filter(Boolean);
@@ -66,6 +76,9 @@
       coverageList.hidden = total === 0;
       coverageHelp.dataset.empty = String(total === 0);
       coverageHelpTitle.textContent = total === 0 ? 'Indique el municipio de entrega' : 'Cotice una entrega en Colombia';
+      const canUseSearch = total === 0 && search.value.length <= coverageDestination.maxLength && destinationPattern.test(search.value);
+      destinationSuggestion = canUseSearch ? normalizeDestination(search.value) : '';
+      coverageUseSearch.hidden = !destinationSuggestion;
       reset.disabled = !search.value && region === 'todas';
     }
 
@@ -74,6 +87,11 @@
       updateDirectory();
     }));
     search.addEventListener('input', updateDirectory);
+    coverageUseSearch.addEventListener('click', () => {
+      if (!destinationSuggestion) return;
+      coverageDestination.value = destinationSuggestion;
+      coverageDestination.focus();
+    });
     reset.addEventListener('click', () => {
       search.value = '';
       region = 'todas';
@@ -85,16 +103,12 @@
   }
 
   const coverageQuote = document.getElementById('coverageQuote');
-  const coverageDestination = document.getElementById('coverageDestination');
   if (coverageQuote && coverageDestination) {
     coverageQuote.addEventListener('formdata', ({ formData }) => {
       if (!formData.get('entrega')) formData.delete('entrega');
     });
     coverageQuote.addEventListener('submit', () => {
-      coverageDestination.value = coverageDestination.value.normalize('NFC')
-        .trim()
-        .replace(/ +/g, ' ')
-        .replace(/ *, */g, ', ');
+      coverageDestination.value = normalizeDestination(coverageDestination.value);
     });
   }
 
@@ -106,6 +120,7 @@
   const webhookUrl = 'https://n8n.almalogix.com/webhook/tulogistico-mail-contacto';
   let submitting = false;
   submitButton.disabled = false;
+  form.hidden = false;
 
   function setStatus(message, state) {
     status.dataset.state = state;

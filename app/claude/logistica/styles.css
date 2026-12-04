@@ -77,7 +77,7 @@ p { color: var(--muted); }
 .brand img {
   width: 8.5rem;
   height: 2.75rem;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: .35rem;
 }
 .nav__links, .footer nav { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem clamp(.9rem, 2.2vw, 1.85rem); }
@@ -318,6 +318,7 @@ p { color: var(--muted); }
 }
 .coverage__filters button:hover { border-color: var(--purple); }
 .coverage__filters button[aria-pressed='true'] { color: var(--paper); border-color: var(--purple); background: var(--purple); }
+.coverage__result { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .85rem; }
 .coverage__status { font-size: .9rem; }
 .coverage__list {
   display: grid;

@@ -10,29 +10,35 @@
   const output = form.querySelector('output');
   const transfer = form.querySelector('.import-volume__transfer');
   const quoteLink = transfer.querySelector('a');
+  const quoteLabel = quoteLink.querySelector('.import-volume__transfer-label');
+  const quoteHelp = transfer.querySelector('p');
   const quoteHref = quoteLink.href;
   const subtotalFormat = new Intl.NumberFormat('es-CO', { maximumSignificantDigits: 12 });
   const totalFormat = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 6 });
+  const transferFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 6, useGrouping: false });
   const minimumVolume = 0.000001;
   const maximumVolume = 999999.999999;
   let nextGroupId = 2;
-  let volumeToQuote;
+  let quoteUrl;
 
   function syncTransfer() {
-    transfer.hidden = !example.hidden || volumeToQuote === undefined;
+    transfer.hidden = !example.hidden || !quoteUrl;
     if (transfer.hidden) {
       quoteLink.removeAttribute('href');
       return;
     }
 
-    const quoteUrl = new URL(quoteHref);
-    quoteUrl.searchParams.set('volumen', String(volumeToQuote));
     quoteLink.href = quoteUrl.href;
+    const prefilled = quoteUrl.searchParams.has('volumen');
+    quoteLabel.textContent = prefilled ? 'Llevar total a cotización' : 'Abrir cotización de embarque';
+    quoteHelp.textContent = prefilled
+      ? 'Podrá editar el dato y agregar el peso bruto antes de enviar.'
+      : 'Ingrese el volumen mostrado en los datos de su carga.';
   }
 
   function clearCalculation() {
     output.value = '';
-    volumeToQuote = undefined;
+    quoteUrl = undefined;
     syncTransfer();
     for (const subtotal of groups.querySelectorAll('.import-volume__subtotal')) {
       subtotal.hidden = true;
@@ -108,14 +114,14 @@
       subtotal.hidden = false;
     }
 
-    const volume = Number(cubicMeters.toFixed(6));
-    if (volume < minimumVolume || volume > maximumVolume) {
-      output.value = `Total de ${subtotalFormat.format(cubicMeters)} m³. Indique este volumen en la solicitud.`;
-      return;
+    const preciseVolume = Number(cubicMeters.toPrecision(15));
+    const canPrefill = preciseVolume >= minimumVolume && preciseVolume <= maximumVolume;
+    quoteUrl = new URL(quoteHref);
+    if (canPrefill) {
+      quoteUrl.searchParams.set('volumen', transferFormat.format(preciseVolume));
     }
-
-    output.value = `Volumen total de ${totalFormat.format(volume)} m³`;
-    volumeToQuote = volume;
+    const displayedVolume = canPrefill ? totalFormat.format(preciseVolume) : subtotalFormat.format(cubicMeters);
+    output.value = `Volumen total de ${displayedVolume} m³`;
     syncTransfer();
   });
 
@@ -123,4 +129,5 @@
   syncTransfer();
   exampleToggle.hidden = false;
   form.hidden = false;
+  document.getElementById('import-volume-manual').hidden = true;
 })();

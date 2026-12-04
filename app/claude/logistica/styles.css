@@ -582,6 +582,9 @@ p { color: var(--muted); }
   .coverage__quote .button { width: 100%; }
   .services { margin-block-start: 1.1rem; }
 }
+@media (max-width: 420px) {
+  .nav__inner .brand img { width: 7.25rem; height: 2.5rem; }
+}
 @media (max-width: 25rem) {
   .actions { align-items: stretch; flex-direction: column; }
   .actions .button { width: 100%; }

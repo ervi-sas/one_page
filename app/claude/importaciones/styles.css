@@ -248,6 +248,27 @@
   background: linear-gradient(155deg, #f8f3ff, #f1e9ff);
 }
 .import-volume > p, .import-volume noscript p { margin-top: .55rem; color: var(--import-muted); }
+.import-volume__example-toggle {
+  min-height: 2.75rem;
+  margin-top: .3rem;
+  padding: .3rem .1rem;
+  border: 0;
+  background: transparent;
+  color: var(--import-purple);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.import-volume__example {
+  margin-top: .5rem;
+  padding: .85rem 1rem;
+  border: 1px solid #dcd0f2;
+  border-radius: .65rem;
+  background: #fff;
+}
+.import-volume__example h4 { margin: 0; font-size: 1rem; }
+.import-volume__example p { margin-top: .38rem; color: var(--import-muted); }
+.import-volume__example strong { margin-inline-start: .2rem; color: var(--import-purple); }
 .import-volume__groups { display: grid; gap: .75rem; margin-block: 1rem; }
 .import-volume__group {
   min-inline-size: 0;
@@ -275,6 +296,7 @@
   background: #fff;
   color: var(--import-ink);
 }
+.import-volume input::placeholder { color: #777084; opacity: 1; }
 .import-volume__group-footer {
   display: flex;
   align-items: center;

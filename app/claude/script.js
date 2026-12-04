@@ -186,7 +186,9 @@
       field.disabled = service.value !== selection;
       field.parentElement.hidden = field.disabled;
     }
-    if (routeDetails && (service.value === 'embarque' || service.value === 'logistica')) {
+    const hasRouteData = [destinationField, quantityField, deliveryField]
+      .some((field) => field && !field.disabled && field.value.trim());
+    if (routeDetails && hasRouteData) {
       routeDetails.open = true;
     }
   }

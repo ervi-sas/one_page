@@ -150,15 +150,21 @@
         <section class="import-volume" id="volumen-carga" aria-labelledby="import-volume-title">
           <h3 id="import-volume-title">Calcule el volumen de su carga</h3>
           <p>Use las medidas exteriores en centímetros. Añada un grupo por cada tamaño de caja.</p>
+          <button class="import-volume__example-toggle" id="import-volume-example-toggle" type="button" aria-controls="import-volume-example" aria-expanded="false" hidden>Cargar ejemplo</button>
+          <div class="import-volume__example" id="import-volume-example" hidden>
+            <h4>Ejemplo ilustrativo de 50 cajas</h4>
+            <p>Cada caja mide 60 × 40 × 40 cm. En metros, el cálculo es 50 × 0,60 × 0,40 × 0,40.</p>
+            <p>Volumen del ejemplo <strong>4,8 m³</strong></p>
+          </div>
           <form id="import-volume-form" hidden>
             <div class="import-volume__groups">
               <fieldset class="import-volume__group">
                 <legend>Grupo 1</legend>
                 <div class="import-volume__fields">
-                  <label for="import-box-count">Cajas <input id="import-box-count" name="cantidad" type="number" inputmode="numeric" min="1" step="1" value="50" required></label>
-                  <label for="import-box-length">Largo (cm) <input id="import-box-length" name="largo" type="number" inputmode="decimal" min="0.01" step="any" value="60" required></label>
-                  <label for="import-box-width">Ancho (cm) <input id="import-box-width" name="ancho" type="number" inputmode="decimal" min="0.01" step="any" value="40" required></label>
-                  <label for="import-box-height">Alto (cm) <input id="import-box-height" name="alto" type="number" inputmode="decimal" min="0.01" step="any" value="40" required></label>
+                  <label for="import-box-count">Cajas <input id="import-box-count" name="cantidad" type="number" inputmode="numeric" min="1" step="1" placeholder="20" required></label>
+                  <label for="import-box-length">Largo (cm) <input id="import-box-length" name="largo" type="number" inputmode="decimal" min="0.01" step="any" placeholder="50" required></label>
+                  <label for="import-box-width">Ancho (cm) <input id="import-box-width" name="ancho" type="number" inputmode="decimal" min="0.01" step="any" placeholder="40" required></label>
+                  <label for="import-box-height">Alto (cm) <input id="import-box-height" name="alto" type="number" inputmode="decimal" min="0.01" step="any" placeholder="30" required></label>
                 </div>
                 <div class="import-volume__group-footer">
                   <p class="import-volume__subtotal" hidden>Subtotal <strong></strong></p>

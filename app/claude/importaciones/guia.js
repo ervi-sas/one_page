@@ -2,6 +2,8 @@
   const form = document.getElementById('import-volume-form');
   if (!form) return;
 
+  const example = document.getElementById('import-volume-example');
+  const exampleToggle = document.getElementById('import-volume-example-toggle');
   const groups = form.querySelector('.import-volume__groups');
   const groupTemplate = groups.firstElementChild.cloneNode(true);
   const addGroup = form.querySelector('.import-volume__add');
@@ -14,15 +16,37 @@
   const minimumVolume = 0.000001;
   const maximumVolume = 999999.999999;
   let nextGroupId = 2;
+  let volumeToQuote;
+
+  function syncTransfer() {
+    transfer.hidden = !example.hidden || volumeToQuote === undefined;
+    if (transfer.hidden) {
+      quoteLink.removeAttribute('href');
+      return;
+    }
+
+    const quoteUrl = new URL(quoteHref);
+    quoteUrl.searchParams.set('volumen', String(volumeToQuote));
+    quoteLink.href = quoteUrl.href;
+  }
 
   function clearCalculation() {
     output.value = '';
-    transfer.hidden = true;
-    quoteLink.href = quoteHref;
+    volumeToQuote = undefined;
+    syncTransfer();
     for (const subtotal of groups.querySelectorAll('.import-volume__subtotal')) {
       subtotal.hidden = true;
     }
   }
+
+  exampleToggle.addEventListener('click', () => {
+    const showExample = example.hidden;
+    example.hidden = !showExample;
+    form.hidden = showExample;
+    exampleToggle.setAttribute('aria-expanded', String(showExample));
+    exampleToggle.textContent = showExample ? 'Volver a mi carga' : 'Cargar ejemplo';
+    syncTransfer();
+  });
 
   function updateGroups() {
     Array.from(groups.children).forEach((group, index) => {
@@ -63,6 +87,7 @@
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (!example.hidden) return;
     clearCalculation();
 
     const rows = Array.from(groups.children, (group) => {
@@ -89,13 +114,13 @@
       return;
     }
 
-    const quoteUrl = new URL(quoteHref);
-    quoteUrl.searchParams.set('volumen', String(volume));
     output.value = `Volumen total de ${totalFormat.format(volume)} m³`;
-    quoteLink.href = quoteUrl.href;
-    transfer.hidden = false;
+    volumeToQuote = volume;
+    syncTransfer();
   });
 
   form.addEventListener('input', clearCalculation);
+  syncTransfer();
+  exampleToggle.hidden = false;
   form.hidden = false;
 })();

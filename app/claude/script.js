@@ -34,6 +34,7 @@
   const contactStep = form.querySelector('[data-quote-step="2"]');
   const nextButton = form.querySelector('[data-quote-next]');
   const backButton = form.querySelector('[data-quote-back]');
+  const copyButton = form.querySelector('[data-copy-summary]');
   const stepLabel = document.getElementById('quoteStepLabel');
   const detailsTitle = document.getElementById('quoteStep1Title');
   const contactTitle = document.getElementById('quoteStep2Title');
@@ -41,11 +42,16 @@
   const messageField = document.getElementById('message');
   const productLink = document.getElementById('productLink');
   const destinationField = document.getElementById('destination');
+  const quantityField = document.getElementById('quantity');
+  const routeDetails = document.getElementById('quoteRouteDetails');
+  const readyDateField = document.getElementById('readyDate');
+  const cargoStateField = document.getElementById('cargoState');
   const deliveryGroup = document.getElementById('deliveryField');
   const deliveryField = document.getElementById('delivery');
   const accessField = document.getElementById('access');
   const formNote = document.getElementById('formNote');
   const summary = document.getElementById('quoteSummary');
+  const copyStatus = document.getElementById('quoteCopyStatus');
   const messageHint = document.getElementById('messageHint');
   const contactSection = document.getElementById('contacto');
 
@@ -78,10 +84,13 @@
   ]);
   const defaultService = service.value;
   const defaultHint = messageHint.textContent;
+  const volumeFormatter = new Intl.NumberFormat('es-CO', {
+    maximumFractionDigits: 6,
+    useGrouping: false
+  });
   let currentStep = 1;
   let isSubmitting = false;
-  let autofilledDestination;
-  let autofilledDelivery;
+  let autofilledFields = new WeakMap();
 
   // Validate the active step so the browser never tries to focus a hidden field.
   form.noValidate = true;
@@ -105,6 +114,8 @@
       serviceLabel: services.get(service.value)?.label,
       origin: String(data.get('origin') ?? '').trim(),
       destination: String(data.get('destination') ?? '').trim(),
+      readyDate: readyDateField ? data.get('readyDate') : '',
+      cargoState: cargoStateField ? data.get('cargoState') : '',
       delivery: deliveryTypes.get(deliveryField?.disabled ? '' : deliveryField?.value),
       access: String(data.get('access') ?? '').trim(),
       quantity: String(data.get('quantity') ?? '').trim(),
@@ -114,11 +125,13 @@
   }
 
   function formatRequestDetails(details) {
-    const { serviceLabel, origin, destination, delivery, access, quantity, productLink, message } = details;
+    const { serviceLabel, origin, destination, readyDate, cargoState, delivery, access, quantity, productLink, message } = details;
     return [
       serviceLabel && `Servicio solicitado: ${serviceLabel}`,
       origin && `Ciudad de recogida: ${origin}`,
       destination && `Destino: ${destination}`,
+      readyDate && `Fecha estimada de disponibilidad: ${readyDate}`,
+      cargoState && `Estado de la carga: ${cargoState}`,
       delivery && `Punto de entrega: ${delivery}`,
       access && `Cita o descarga: ${access}`,
       quantity && `Cantidad o volumen: ${quantity}`,
@@ -156,6 +169,14 @@
 
   function updateGuidance() {
     messageHint.textContent = services.get(service.value)?.hint ?? defaultHint;
+    for (const [field, selection] of [[readyDateField, 'embarque'], [cargoStateField, 'logistica']]) {
+      if (!field) continue;
+      field.disabled = service.value !== selection;
+      field.parentElement.hidden = field.disabled;
+    }
+    if (routeDetails && (service.value === 'embarque' || service.value === 'logistica')) {
+      routeDetails.open = true;
+    }
   }
 
   function readRequestedDestination(params) {
@@ -164,13 +185,19 @@
     return maxLength >= 0 ? value.slice(0, maxLength).trimEnd() : value;
   }
 
-  function syncRequestedDestination(value) {
-    const current = destinationField.value;
-    const wasAutofilled = current === autofilledDestination;
-    if (!wasAutofilled) autofilledDestination = undefined;
+  function readRequestedVolume(params) {
+    const volume = params.get('volumen') ?? '';
+    return /^(?:0|[1-9]\d{0,5})(?:\.\d{1,6})?$/.test(volume) && Number(volume) > 0 ? volume : '';
+  }
+
+  function syncPrefill(field, value) {
+    const current = field.value;
+    const wasAutofilled = current === autofilledFields.get(field);
+    if (!wasAutofilled) autofilledFields.delete(field);
     if (current === value || (!wasAutofilled && (!value || current.trim()))) return false;
-    destinationField.value = value;
-    autofilledDestination = destinationField.value || undefined;
+    field.value = value;
+    if (value) autofilledFields.set(field, value);
+    else autofilledFields.delete(field);
     return true;
   }
 
@@ -180,14 +207,7 @@
     deliveryGroup.hidden = !applicable;
     deliveryField.disabled = !applicable;
     if (accessField) accessField.disabled = !applicable;
-    const value = applicable && deliveryTypes.has(requested) ? requested : '';
-    const current = deliveryField.value;
-    const wasAutofilled = current === autofilledDelivery;
-    if (!wasAutofilled) autofilledDelivery = undefined;
-    if (current === value || (current && !wasAutofilled)) return false;
-    deliveryField.value = value;
-    autofilledDelivery = value || undefined;
-    return true;
+    return syncPrefill(deliveryField, applicable && deliveryTypes.has(requested) ? requested : '');
   }
 
   function syncQuoteFromLocation() {
@@ -195,9 +215,11 @@
     const params = new URLSearchParams(location.search);
     const requested = params.get('servicio');
     const selection = services.has(requested) ? requested : defaultService;
-    const destinationChanged = syncRequestedDestination(selection === 'logistica' ? readRequestedDestination(params) : '');
+    const destinationChanged = syncPrefill(destinationField, selection === 'logistica' ? readRequestedDestination(params) : '');
     const deliveryChanged = syncRequestedDelivery(selection, params.get('entrega'));
-    if (currentStep === 2 && (selection !== service.value || destinationChanged || deliveryChanged)) showStep(1, false);
+    const volume = selection === 'embarque' ? readRequestedVolume(params) : '';
+    const quantityChanged = syncPrefill(quantityField, volume ? `${volumeFormatter.format(Number(volume))} m³` : '');
+    if (currentStep === 2 && (selection !== service.value || destinationChanged || deliveryChanged || quantityChanged)) showStep(1, false);
     service.value = selection;
     updateGuidance();
   }
@@ -205,6 +227,7 @@
   function goToContactStep() {
     if (!validateDetails()) return;
     summary.textContent = formatRequestDetails(readDetails());
+    if (copyStatus) copyStatus.textContent = '';
     setNote();
     showStep(2);
   }
@@ -213,9 +236,9 @@
   syncQuoteFromLocation();
 
   window.addEventListener('popstate', syncQuoteFromLocation);
+  routeDetails?.addEventListener('invalid', () => { routeDetails.open = true; }, true);
   form.addEventListener('input', ({ target }) => {
-    if (target === destinationField) autofilledDestination = undefined;
-    if (target === deliveryField) autofilledDelivery = undefined;
+    autofilledFields.delete(target);
     if (target === messageField || target === productLink) {
       setDetailValidity();
     } else if (target.validity?.customError) {
@@ -223,7 +246,8 @@
     }
   });
   service.addEventListener('change', () => {
-    if (service.value !== 'logistica') syncRequestedDestination('');
+    if (service.value !== 'logistica') syncPrefill(destinationField, '');
+    if (service.value !== 'embarque') syncPrefill(quantityField, '');
     syncRequestedDelivery(service.value);
     updateGuidance();
   });
@@ -232,9 +256,18 @@
     setNote();
     showStep(1);
   });
+  copyButton?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(summary.textContent);
+      copyStatus.textContent = 'Resumen copiado.';
+    } catch {
+      copyStatus.textContent = 'Seleccione el texto del resumen para copiarlo manualmente.';
+    }
+  });
 
   detailsStep.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' && !event.isComposing && event.target instanceof HTMLInputElement) {
+    if (event.key === 'Enter' && !event.isComposing &&
+        event.target instanceof HTMLInputElement && event.target.type !== 'date') {
       event.preventDefault();
       goToContactStep();
     }
@@ -251,13 +284,15 @@
       if (isSubmitting) return;
 
       const url = new URL(location.href);
+      const routeParams = new URL(link.href ?? '', location.href).searchParams;
       url.searchParams.set('servicio', requested);
-      const destination = requested === 'logistica'
-        ? readRequestedDestination(new URL(link.href, location.href).searchParams)
-        : '';
+      const destination = requested === 'logistica' ? readRequestedDestination(routeParams) : '';
       if (destination) url.searchParams.set('destino', destination);
       else url.searchParams.delete('destino');
-      const delivery = new URL(link.href ?? '', location.href).searchParams.get('entrega');
+      const volume = requested === 'embarque' ? readRequestedVolume(routeParams) : '';
+      if (volume) url.searchParams.set('volumen', volume);
+      else url.searchParams.delete('volumen');
+      const delivery = routeParams.get('entrega');
       if ((requested === 'logistica' || requested === 'embarque') && deliveryTypes.has(delivery)) {
         url.searchParams.set('entrega', delivery);
       } else {
@@ -323,8 +358,7 @@
 
     trackQuoteConversion();
     form.reset();
-    autofilledDestination = undefined;
-    autofilledDelivery = undefined;
+    autofilledFields = new WeakMap();
     showStep(1, false);
     syncQuoteFromLocation();
     setNote('success', 'Recibimos su solicitud. Nuestro equipo comercial le responderá por correo electrónico.');

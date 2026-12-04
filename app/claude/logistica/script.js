@@ -65,7 +65,7 @@
       if (coverageStatus.textContent !== result) coverageStatus.textContent = result;
       coverageList.hidden = total === 0;
       coverageHelp.dataset.empty = String(total === 0);
-      coverageHelpTitle.textContent = total === 0 ? 'No encontramos sedes con esta búsqueda' : '¿Necesita entregar en otro municipio?';
+      coverageHelpTitle.textContent = total === 0 ? 'Indique el municipio de entrega' : '¿Necesita entregar en otro municipio?';
       reset.disabled = !search.value && region === 'todas';
     }
 
@@ -82,6 +82,17 @@
     });
     updateDirectory();
     coverageControls.hidden = false;
+  }
+
+  const coverageQuote = document.getElementById('coverageQuote');
+  const coverageDestination = document.getElementById('coverageDestination');
+  if (coverageQuote && coverageDestination) {
+    coverageQuote.addEventListener('submit', () => {
+      coverageDestination.value = coverageDestination.value.normalize('NFC')
+        .trim()
+        .replace(/ +/g, ' ')
+        .replace(/ *, */g, ', ');
+    });
   }
 
   const form = document.getElementById('contactForm');

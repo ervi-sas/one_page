@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ERVI | Importaciones desde China y logística en Colombia</title>
-  <meta name="description" content="Búsqueda de proveedores en China, inspección antes del embarque y coordinación de transporte, aduana y entrega en Colombia. Solicite una cotización con ERVI.">
+  <meta name="description" content="Búsqueda de proveedores en China, inspección antes del embarque y coordinación de transporte, aduana, almacenamiento y última milla en Colombia. Conozca el respaldo de Almagrario y cotice con ERVI.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://ervienterprise.com.co/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ERVI | De China a su bodega en Colombia">
-  <meta property="og:description" content="Compra en origen, inspección de mercancía y logística en Colombia. Contrate una etapa o coordine toda su importación.">
+  <meta property="og:description" content="Compra en China, inspección, transporte, aduana y última milla en Colombia. Contrate una etapa o coordine toda su importación.">
   <meta property="og:url" content="https://ervienterprise.com.co/">
-  <meta property="og:image" content="https://ervienterprise.com.co/img/muelles-almagrario-antioquia.webp">
+  <meta property="og:image" content="https://ervienterprise.com.co/img/alma-bodega.webp">
   <link rel="icon" type="image/png" href="img/Favicon_ervi.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,80 +42,201 @@
         <img src="img/ervi-morado.png" alt="" width="844" height="292">
       </a>
       <nav class="desktop-nav" aria-label="Navegación principal">
-        <a href="#resolvemos">Importaciones</a>
+        <a href="#servicios">Importaciones</a>
         <a href="logistica/index.html">Logística en Colombia</a>
-        <a href="#objetivo">Respaldo operativo</a>
+        <a href="#objetivo">Almagrario</a>
       </nav>
       <a class="button button--primary header-cta" href="#contacto">Cotizar</a>
       <button class="menu-button" id="burger" type="button" aria-controls="navMobile" aria-expanded="false">Menú</button>
     </div>
     <nav class="container mobile-nav" id="navMobile" aria-label="Navegación móvil" hidden>
-      <a href="#resolvemos">Importaciones</a>
+      <a href="#servicios">Importaciones</a>
       <a href="logistica/index.html">Logística en Colombia</a>
-      <a href="#objetivo">Respaldo operativo</a>
+      <a href="#objetivo">Almagrario</a>
       <a href="#contacto">Cotizar</a>
     </nav>
   </header>
 
   <main id="top" tabindex="-1">
-    <section class="hero container" id="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span aria-hidden="true"></span> Importaciones y logística B2B</p>
-        <h1 id="hero-title">De China a su bodega <em>en Colombia.</em></h1>
-        <p class="hero-intro">Buscamos fabricantes, verificamos su pedido antes del embarque y coordinamos transporte, aduana y entrega. Puede contratar una etapa o encargar a ERVI toda la coordinación.</p>
-        <div class="actions">
-          <a class="button button--primary" href="#contacto">Cotizar mi operación</a>
-          <a class="button button--secondary" href="logistica/index.html">Logística en Colombia</a>
+    <section class="hero-shell" aria-labelledby="hero-title">
+      <div class="hero container" id="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Importaciones y logística B2B</p>
+          <h1 id="hero-title">De China a su bodega <em>en Colombia.</em></h1>
+          <p class="hero-intro">Buscamos fabricantes en China, verificamos su pedido y coordinamos el embarque, la aduana y la última milla en Colombia. Almagrario respalda el almacenamiento y el transporte según su operación.</p>
+          <div class="actions">
+            <a class="button button--primary" href="#contacto">Cotizar mi operación</a>
+            <a class="button button--secondary" href="#objetivo">Conocer el respaldo de Almagrario</a>
+          </div>
         </div>
+        <figure class="hero-figure">
+          <img src="img/alma-bodega.webp"
+            srcset="img/alma-bodega-768.webp 768w, img/alma-bodega.webp 1440w"
+            sizes="(max-width: 860px) 94vw, (max-width: 1280px) 52vw, 664px"
+            width="1440" height="992" fetchpriority="high"
+            alt="Pasillo de almacenamiento de Almagrario, con mercancía apilada y un operario">
+          <figcaption>
+            <div>
+              <strong>Almagrario</strong>
+              <span>Almacenamiento agroindustrial en Colombia</span>
+            </div>
+            <a href="https://almagrario.com/blog/almacenamiento-logistico-para-el-sector-agroindustrial-villavicencio/">Fuente de la fotografía</a>
+          </figcaption>
+        </figure>
       </div>
-      <figure class="hero-figure">
-        <img src="img/muelles-almagrario-antioquia.webp" width="486" height="272" fetchpriority="high"
-          alt="Fachada y muelles de carga de Almagrario">
-        <figcaption>
-          <strong>Almagrario</strong>
-          <span>Muelles de carga · Regional Antioquia</span>
-        </figcaption>
-      </figure>
     </section>
 
-    <section class="partner-band" aria-label="Operación y aliados">
+    <nav class="partner-band" aria-label="Etapas de una importación">
       <div class="container partner-grid">
-        <div><strong>ERVI</strong><span>Coordinación de su operación</span></div>
-        <div><strong>Almagrario</strong><span>Almacenamiento y transporte</span></div>
-        <div><strong>Entrega en Colombia</strong><span>Cobertura según la operación</span></div>
+        <a href="#servicios"><strong>Compra y verificación</strong><span>Fabricantes, muestras y revisión en China</span></a>
+        <a href="?servicio=embarque#contacto" data-service="embarque"><strong>Embarque y aduana</strong><span>Transporte, nacionalización y entrega</span></a>
+        <a href="#objetivo"><strong>Entrega en Colombia</strong><span>Almacenamiento y cobertura de última milla</span></a>
       </div>
-    </section>
+    </nav>
 
     <section class="section container" id="resolvemos" aria-labelledby="routes-title">
       <div class="section-heading">
         <h2 id="routes-title">¿En qué punto está su operación?</h2>
-        <p>Elija el servicio que necesita hoy. Le pediremos los datos que ayudan a preparar su propuesta.</p>
+        <p>Puede contratar un servicio puntual o pedir que ERVI coordine todo el recorrido. Empiece por lo que necesita hoy.</p>
       </div>
       <div class="route-grid">
         <article class="route">
           <h3>Busco un fabricante</h3>
-          <p>Identificamos proveedores para su producto y coordinamos muestras y condiciones de compra.</p>
+          <p>Identificamos proveedores, comparamos alternativas y coordinamos las muestras que necesita evaluar.</p>
           <a class="text-link" href="?servicio=busqueda#contacto" data-service="busqueda">Solicitar búsqueda</a>
         </article>
         <article class="route">
           <h3>Ya tengo proveedor</h3>
-          <p>Puede pedir una revisión de fábrica, una validación de muestra o una inspección de lote.</p>
+          <p>Puede pedir una revisión de fábrica, una validación de muestra o una inspección antes del embarque.</p>
           <a class="text-link" href="?servicio=inspeccion#contacto" data-service="inspeccion">Consultar una verificación</a>
         </article>
         <article class="route">
           <h3>Mi mercancía está lista</h3>
-          <p>Definimos recogida, transporte internacional, nacionalización y entrega según su ruta.</p>
+          <p>Definimos el origen, el modo de transporte, las etapas de nacionalización y el punto de entrega.</p>
           <a class="text-link" href="?servicio=embarque#contacto" data-service="embarque">Cotizar un embarque</a>
         </article>
-        <article class="route">
-          <h3>Ya tengo inventario en Colombia</h3>
-          <p>Revisamos recepción, almacenamiento, preparación y distribución según su operación.</p>
-          <a class="text-link" href="?servicio=logistica#contacto" data-service="logistica">Consultar operación local</a>
+        <article class="route route--local">
+          <h3>Mi importación ya llegó a Colombia</h3>
+          <p>Coordinamos la recepción de su carga, el almacenamiento que necesite y la entrega de última milla.</p>
+          <a class="text-link" href="?servicio=logistica#contacto" data-service="logistica">Consultar mi entrega en Colombia</a>
         </article>
       </div>
     </section>
 
-    <section class="section proof-section" id="servicios" aria-labelledby="proof-title">
+    <section class="section import-services" id="servicios" aria-labelledby="imports-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="imports-title">Servicios de importación de ERVI</h2>
+          <p>Coordinamos la compra en China, el embarque y la llegada de su mercancía a Colombia. Puede solicitar cualquiera de estas etapas.</p>
+        </div>
+        <div class="service-matrix">
+          <article>
+            <h3>Búsqueda de proveedores y compra</h3>
+            <p>Identificamos fabricantes en China, comparamos condiciones de compra y coordinamos muestras según la especificación de su producto.</p>
+            <a class="text-link" href="?servicio=busqueda#contacto" data-service="busqueda">Solicitar búsqueda de proveedores</a>
+          </article>
+          <article>
+            <h3>Verificación en origen</h3>
+            <p>Coordinamos la auditoría de fábrica, la validación de muestras o la inspección de la mercancía antes de embarcarla.</p>
+            <a class="text-link" href="#diferencia">Ver qué revisamos en China</a>
+          </article>
+          <article>
+            <h3>Transporte internacional</h3>
+            <p>Coordinamos la recogida y el flete aéreo o marítimo. Evaluamos la consolidación cuando tiene sentido para su volumen y su ruta.</p>
+            <a class="text-link" href="?servicio=embarque#contacto" data-service="embarque">Consultar el transporte de mi carga</a>
+          </article>
+          <article>
+            <h3>Aduana y nacionalización</h3>
+            <p>Organizamos los documentos y coordinamos el despacho con el operador que corresponda. En la propuesta indicamos qué se incluye y qué falta por confirmar.</p>
+            <a class="text-link" href="?servicio=embarque#contacto" data-service="embarque">Consultar aduana y entrega</a>
+          </article>
+          <article>
+            <h3>Recepción y almacenamiento</h3>
+            <p>Si su importación requiere bodega, revisamos la recepción, el control de inventario y el alistamiento con el respaldo operativo de Almagrario.</p>
+            <a class="text-link" href="#objetivo">Conocer el respaldo en Colombia</a>
+          </article>
+          <article class="service-matrix__last-mile">
+            <h3>Cobertura de última milla en Colombia</h3>
+            <p>Coordinamos la entrega final de su importación a una bodega, un punto de venta o el destinatario. Confirmamos la cobertura según la ciudad, el tipo de carga y el punto de entrega.</p>
+            <a class="text-link" href="?servicio=logistica#contacto" data-service="logistica">Consultar cobertura de última milla</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="coverage section" id="objetivo" aria-labelledby="coverage-title">
+      <div class="container">
+        <div class="coverage-grid">
+          <div>
+            <p class="eyebrow">Respaldo operativo en Colombia</p>
+            <h2 id="coverage-title">Almagrario, de la recepción a la distribución</h2>
+            <p>ERVI coordina su proyecto y define los servicios que entran en la propuesta. Almagrario aporta capacidad de almacenamiento y transporte cuando la operación lo requiere.</p>
+            <p>Su portafolio incluye recepción, inventario, preparación y despacho. ERVI confirma la sede, el manejo de la mercancía y la cobertura de última milla para su importación.</p>
+            <div class="coverage-links">
+              <a class="button button--light" href="logistica/index.html">Explorar logística en Colombia</a>
+              <a class="text-link" href="https://almagrario.com/servicios-almagrario/operaciones-de-bodega/">Ver servicios de Almagrario</a>
+            </div>
+          </div>
+          <figure class="coverage-figure">
+            <img src="img/muelles-almagrario-antioquia.webp" width="486" height="272" loading="lazy"
+              alt="Fachada y muelles de carga de Almagrario">
+            <figcaption>
+              <strong>Muelles de Almagrario</strong>
+              <span>Regional Antioquia</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <dl class="operator-facts" aria-label="Trayectoria y red de transporte de Almagrario">
+          <div><dt>Fundación de Almagrario</dt><dd>1965</dd></div>
+          <div><dt>Centros logísticos</dt><dd>25</dd></div>
+          <div><dt>Ciudades y municipios</dt><dd>19</dd></div>
+        </dl>
+        <p class="operator-source">Datos publicados por Almagrario sobre <a href="https://almagrario.com/historia-y-valores/">su historia</a> y <a href="https://almagrario.com/servicios-almagrario/transporte-mercancia/">su plataforma de transporte</a>. La sede y los servicios disponibles se confirman para cada operación.</p>
+      </div>
+    </section>
+
+    <section class="section partner-details" aria-labelledby="warehouse-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="warehouse-title">Qué puede incluir su operación en destino</h2>
+          <p>Indique cuándo llega su importación y a quién necesita entregarla. Así podemos revisar la bodega, el manejo de su carga y los destinos que requiere.</p>
+        </div>
+        <div class="capabilities">
+          <article>
+            <h3>Recepción y almacenamiento</h3>
+            <p>Ingreso, validación y ubicación de mercancía. Almagrario ofrece bodegas, estanterías y patios para distintas necesidades de almacenamiento.</p>
+            <a class="text-link" href="https://almagrario.com/servicios-almagrario/almacenamiento-de-mercancias/">Almacenamiento de mercancías</a>
+          </article>
+          <article>
+            <h3>Inventario y alistamiento</h3>
+            <p>Almalogix WMS permite consultar inventario por referencia, ubicación y estado. Se puede evaluar la preparación de pedidos, el empaque y la integración con sus sistemas.</p>
+            <a class="text-link" href="https://almagrario.com/servicios-almagrario/administracion-de-bodegas-in-house/">Control de inventario y WMS</a>
+          </article>
+          <article>
+            <h3>Distribución y seguimiento</h3>
+            <p>Programamos el despacho y el seguimiento de su importación en Colombia. La propuesta especifica el punto de entrega y, cuando se solicita, el reparto de última milla.</p>
+            <a class="text-link" href="https://almagrario.com/servicios-almagrario/transporte-mercancia/">Transporte de mercancías</a>
+          </article>
+        </div>
+
+        <div class="network-summary">
+          <div>
+            <h3>Sedes publicadas por Almagrario</h3>
+            <p>El directorio incluye instalaciones en La Estrella, Bogotá, Funza y Cartagena. Consulte la regional o indique la ciudad donde le interesa operar.</p>
+            <a class="text-link" href="logistica/index.html#cobertura">Ver sedes y consultar su cobertura</a>
+          </div>
+          <ul aria-label="Consultar operación por ciudad">
+            <li><a href="?servicio=logistica&amp;destino=La%20Estrella#contacto" data-service="logistica">La Estrella <span>Antioquia</span></a></li>
+            <li><a href="?servicio=logistica&amp;destino=Bogot%C3%A1#contacto" data-service="logistica">Bogotá <span>Centro</span></a></li>
+            <li><a href="?servicio=logistica&amp;destino=Funza#contacto" data-service="logistica">Funza <span>Centro</span></a></li>
+            <li><a href="?servicio=logistica&amp;destino=Cartagena#contacto" data-service="logistica">Cartagena <span>Caribe</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section proof-section" aria-labelledby="proof-title">
       <div class="container proof-grid" id="diferencia">
         <div>
           <p class="eyebrow">Verificación en China</p>
@@ -123,15 +244,15 @@
           <div class="chapter-list">
             <details open>
               <summary>La fábrica</summary>
-              <p>Revisión de la documentación, de la capacidad para fabricar su producto y de los puntos que requieren confirmación antes de comprar.</p>
+              <p>Revisamos documentación, capacidad para fabricar su producto y puntos pendientes antes de comprar.</p>
             </details>
             <details>
               <summary>La muestra</summary>
-              <p>Registro de las medidas, el material, el acabado y el empaque acordados para comparar con el lote.</p>
+              <p>Registramos medidas, material, acabado y empaque para comparar el lote con la muestra acordada.</p>
             </details>
             <details>
               <summary>El pedido terminado</summary>
-              <p>Resultados de las comprobaciones y evidencia de las diferencias para decidir si avanza, solicita una corrección o pide una nueva inspección.</p>
+              <p>Documentamos las comprobaciones y las diferencias para que pueda decidir si autoriza el embarque, pide una corrección o solicita una nueva inspección.</p>
             </details>
           </div>
         </div>
@@ -143,40 +264,20 @@
             <div><dt>Medida observada</dt><dd>116 cm</dd></div>
             <div><dt>Resultado</dt><dd>Pendiente de decisión</dd></div>
           </dl>
-          <p>Si la medida queda fuera de lo acordado, documentamos la diferencia y usted decide cómo proceder con el proveedor.</p>
+          <p>El informe permite decidir con el proveedor cómo resolver la diferencia antes del despacho.</p>
           <a class="text-link" href="?servicio=inspeccion#contacto" data-service="inspeccion">Consultar una inspección</a>
         </figure>
-      </div>
-    </section>
-
-    <section class="coverage section" id="objetivo" aria-labelledby="coverage-title">
-      <div class="container coverage-grid">
-        <dl class="coverage-stages" aria-label="Servicios en destino">
-          <div><dt>Recepción</dt><dd>Ingreso y validación de la mercancía.</dd></div>
-          <div><dt>Almacenamiento</dt><dd>Inventario por referencia o lote, según el alcance.</dd></div>
-          <div><dt>Distribución</dt><dd>Preparación de pedidos y entrega en los destinos acordados.</dd></div>
-        </dl>
-        <div>
-          <p class="eyebrow">Operación en destino</p>
-          <h2 id="coverage-title">Cuando la mercancía llega a Colombia</h2>
-          <p>ERVI coordina la recepción y el destino de su carga. Según el alcance acordado, Almagrario puede apoyar el almacenamiento y el transporte, y Servientrega la distribución de última milla.</p>
-          <p>La sede operativa y la cobertura se confirman con el producto, la ciudad y la frecuencia de entregas.</p>
-          <div class="coverage-links">
-            <a class="button button--light" href="logistica/index.html">Ver operación logística</a>
-            <a class="text-link" href="https://almagrario.com/cobertura-logistica/">Consultar sedes de Almagrario</a>
-          </div>
-        </div>
       </div>
     </section>
 
     <section class="section container quote-layout" id="contacto" aria-labelledby="contact-title">
       <div class="quote-intro">
         <p class="eyebrow">Contacto comercial</p>
-        <h2 id="contact-title">Cuéntenos qué necesita mover</h2>
-        <p>Puede empezar con una descripción o un enlace al producto. Su solicitud ayuda a que el equipo comercial prepare el alcance de su operación.</p>
+        <h2 id="contact-title">Cuéntenos qué necesita cotizar</h2>
+        <p>Puede empezar con una descripción o un enlace al producto. Si ya conoce el volumen, el origen o el destino, agréguelos para facilitar la revisión comercial.</p>
         <details class="quote-includes">
           <summary>Qué incluye una propuesta</summary>
-          <p>El alcance solicitado, los costos por etapa, la vigencia, las estimaciones y los datos que faltan por confirmar.</p>
+          <p>El alcance solicitado, los costos por etapa, la vigencia y los pendientes. Si requiere recepción o última milla, indicamos la sede, las ciudades de entrega y los servicios confirmados para su importación.</p>
         </details>
         <address>
           <a href="mailto:comercial@ervi.com.co">comercial@ervi.com.co</a>
@@ -194,7 +295,7 @@
               <option value="busqueda">Buscar fabricante</option>
               <option value="inspeccion">Verificar proveedor, muestra o lote</option>
               <option value="embarque">Cotizar embarque</option>
-              <option value="logistica">Operar inventario en Colombia</option>
+              <option value="logistica">Recibir o entregar una importación en Colombia</option>
             </select>
           </div>
           <div class="form-field">
@@ -250,14 +351,14 @@
       <div>
         <a class="brand" href="#top" aria-label="ERVI, inicio">
           <img src="img/ervi-app-horizontal-blanco.webp" alt="" width="500" height="235">
-          </a>
-        <p>Importaciones desde China y logística en Colombia.</p>
+        </a>
+        <p>Importaciones desde China y entrega de última milla en Colombia.</p>
       </div>
       <nav aria-label="Información y contacto">
-        <a href="#resolvemos">Importaciones</a>
+        <a href="#servicios">Importaciones</a>
         <a href="logistica/index.html">Logística en Colombia</a>
+        <a href="#objetivo">Almagrario</a>
         <a href="#contacto">Contacto</a>
-        <a href="https://ervi.com.co/">Tienda ERVI</a>
       </nav>
       <small>© <span id="year">2026</span> ERVI</small>
     </div>

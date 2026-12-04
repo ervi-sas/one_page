@@ -40,6 +40,7 @@
   const service = document.getElementById('service');
   const messageField = document.getElementById('message');
   const productLink = document.getElementById('productLink');
+  const destinationField = document.getElementById('destination');
   const formNote = document.getElementById('formNote');
   const summary = document.getElementById('quoteSummary');
   const messageHint = document.getElementById('messageHint');
@@ -59,8 +60,8 @@
       hint: 'Indique el origen, el tipo de carga y si conoce el peso o la fecha de recogida.'
     }],
     ['logistica', {
-      label: 'Logística en Colombia',
-      hint: 'Cuéntenos en qué ciudad está el inventario y si necesita almacenamiento, preparación de pedidos o distribución.'
+      label: 'Logística de importaciones y última milla',
+      hint: 'Si su carga importada ya está en Colombia, indique dónde está, adónde debe llegar y si necesita almacenamiento, alistamiento o entrega de última milla.'
     }],
     ['other', {
       label: 'Otra consulta',
@@ -71,6 +72,7 @@
   const defaultHint = messageHint.textContent;
   let currentStep = 1;
   let isSubmitting = false;
+  let autofilledDestination;
 
   // Validate the active step so the browser never tries to focus a hidden field.
   form.noValidate = true;
@@ -130,11 +132,29 @@
     messageHint.textContent = services.get(service.value)?.hint ?? defaultHint;
   }
 
-  function syncServiceFromLocation() {
+  function readRequestedDestination(params) {
+    const value = (params.get('destino') ?? '').trim();
+    const maxLength = destinationField.maxLength;
+    return maxLength >= 0 ? value.slice(0, maxLength).trimEnd() : value;
+  }
+
+  function syncRequestedDestination(value) {
+    const current = destinationField.value;
+    const wasAutofilled = current === autofilledDestination;
+    if (!wasAutofilled) autofilledDestination = undefined;
+    if (current === value || (!wasAutofilled && (!value || current.trim()))) return false;
+    destinationField.value = value;
+    autofilledDestination = destinationField.value || undefined;
+    return true;
+  }
+
+  function syncQuoteFromLocation() {
     if (isSubmitting) return;
-    const requested = new URLSearchParams(location.search).get('servicio');
+    const params = new URLSearchParams(location.search);
+    const requested = params.get('servicio');
     const selection = services.has(requested) ? requested : defaultService;
-    if (selection !== service.value && currentStep === 2) showStep(1, false);
+    const destinationChanged = syncRequestedDestination(selection === 'logistica' ? readRequestedDestination(params) : '');
+    if (currentStep === 2 && (selection !== service.value || destinationChanged)) showStep(1, false);
     service.value = selection;
     updateGuidance();
   }
@@ -148,17 +168,21 @@
   }
 
   showStep(1, false);
-  syncServiceFromLocation();
+  syncQuoteFromLocation();
 
-  window.addEventListener('popstate', syncServiceFromLocation);
+  window.addEventListener('popstate', syncQuoteFromLocation);
   form.addEventListener('input', ({ target }) => {
+    if (target === destinationField) autofilledDestination = undefined;
     if (target === messageField || target === productLink) {
       setDetailValidity();
     } else if (target.validity?.customError) {
       target.setCustomValidity('');
     }
   });
-  service.addEventListener('change', updateGuidance);
+  service.addEventListener('change', () => {
+    if (service.value !== 'logistica') syncRequestedDestination('');
+    updateGuidance();
+  });
   nextButton.addEventListener('click', goToContactStep);
   backButton.addEventListener('click', () => {
     setNote();
@@ -184,12 +208,16 @@
 
       const url = new URL(location.href);
       url.searchParams.set('servicio', requested);
+      const destination = requested === 'logistica'
+        ? readRequestedDestination(new URL(link.href, location.href).searchParams)
+        : '';
+      if (destination) url.searchParams.set('destino', destination);
+      else url.searchParams.delete('destino');
       url.hash = 'contacto';
       if (url.href !== location.href) history.pushState(null, '', url);
-      service.value = requested;
-      updateGuidance();
       setNote();
       showStep(1, false);
+      syncQuoteFromLocation();
       detailsTitle.focus({ preventScroll: true });
       contactSection?.scrollIntoView();
     });
@@ -252,8 +280,9 @@
 
     trackQuoteConversion();
     form.reset();
+    autofilledDestination = undefined;
     showStep(1, false);
-    syncServiceFromLocation();
+    syncQuoteFromLocation();
     setNote('success', 'Recibimos su solicitud. Nuestro equipo comercial le responderá por correo electrónico.');
     formNote.tabIndex = -1;
     formNote.focus();

@@ -28,6 +28,32 @@
     });
   }
 
+  const filters = document.getElementById('coverageFilters');
+  const coverageList = document.getElementById('coverageList');
+  const coverageStatus = document.getElementById('coverageStatus');
+
+  if (filters && coverageList && coverageStatus) {
+    const buttons = filters.querySelectorAll('button[data-region]');
+    const sites = coverageList.querySelectorAll('li[data-region]');
+
+    const showRegion = selected => {
+      let total = 0;
+
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+      sites.forEach(site => {
+        site.hidden = selected.dataset.region !== 'todas' && site.dataset.region !== selected.dataset.region;
+        if (!site.hidden) total += 1;
+      });
+
+      coverageStatus.textContent = total === 1 ? '1 sede de referencia' : `${total} sedes de referencia`;
+    };
+
+    buttons.forEach(button => button.addEventListener('click', () => showRegion(button)));
+    filters.hidden = false;
+    coverageStatus.hidden = false;
+    showRegion(buttons[0]);
+  }
+
   const form = document.getElementById('contactForm');
   const status = document.getElementById('formStatus');
   const submitButton = form?.querySelector('button[type="submit"]');

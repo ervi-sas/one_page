@@ -43,6 +43,7 @@
   const destinationField = document.getElementById('destination');
   const deliveryGroup = document.getElementById('deliveryField');
   const deliveryField = document.getElementById('delivery');
+  const accessField = document.getElementById('access');
   const formNote = document.getElementById('formNote');
   const summary = document.getElementById('quoteSummary');
   const messageHint = document.getElementById('messageHint');
@@ -102,8 +103,10 @@
     const data = new FormData(form);
     return {
       serviceLabel: services.get(service.value)?.label,
+      origin: String(data.get('origin') ?? '').trim(),
       destination: String(data.get('destination') ?? '').trim(),
       delivery: deliveryTypes.get(deliveryField?.disabled ? '' : deliveryField?.value),
+      access: String(data.get('access') ?? '').trim(),
       quantity: String(data.get('quantity') ?? '').trim(),
       productLink: String(data.get('productLink') ?? '').trim(),
       message: String(data.get('message') ?? '').trim()
@@ -111,11 +114,13 @@
   }
 
   function formatRequestDetails(details) {
-    const { serviceLabel, destination, delivery, quantity, productLink, message } = details;
+    const { serviceLabel, origin, destination, delivery, access, quantity, productLink, message } = details;
     return [
       serviceLabel && `Servicio solicitado: ${serviceLabel}`,
+      origin && `Ciudad de recogida: ${origin}`,
       destination && `Destino: ${destination}`,
       delivery && `Punto de entrega: ${delivery}`,
+      access && `Cita o descarga: ${access}`,
       quantity && `Cantidad o volumen: ${quantity}`,
       productLink && `Enlace del producto: ${productLink}`,
       message
@@ -174,6 +179,7 @@
     const applicable = selection === 'embarque' || selection === 'logistica';
     deliveryGroup.hidden = !applicable;
     deliveryField.disabled = !applicable;
+    if (accessField) accessField.disabled = !applicable;
     const value = applicable && deliveryTypes.has(requested) ? requested : '';
     const current = deliveryField.value;
     const wasAutofilled = current === autofilledDelivery;

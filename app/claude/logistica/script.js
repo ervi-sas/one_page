@@ -28,30 +28,60 @@
     });
   }
 
+  const coverageControls = document.getElementById('coverageControls');
   const filters = document.getElementById('coverageFilters');
+  const search = document.getElementById('coverageSearch');
+  const reset = document.getElementById('coverageReset');
   const coverageList = document.getElementById('coverageList');
   const coverageStatus = document.getElementById('coverageStatus');
+  const coverageHelp = document.getElementById('coverageHelp');
+  const coverageHelpTitle = document.getElementById('coverageHelpTitle');
 
-  if (filters && coverageList && coverageStatus) {
+  if (coverageControls && filters && search && reset && coverageList && coverageStatus && coverageHelp && coverageHelpTitle) {
+    const normalize = value => value.normalize('NFD')
+      .replace(/\p{M}/gu, '')
+      .toLocaleLowerCase('es-CO')
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .trim();
     const buttons = filters.querySelectorAll('button[data-region]');
-    const sites = coverageList.querySelectorAll('li[data-region]');
+    const sites = [...coverageList.querySelectorAll('li[data-region]')].map(element => ({
+      element,
+      region: element.dataset.region,
+      keywords: normalize([...element.querySelectorAll('h3, p')].map(label => label.textContent).join(' ')),
+    }));
+    let region = 'todas';
 
-    const showRegion = selected => {
+    function updateDirectory() {
+      const terms = normalize(search.value).split(' ').filter(Boolean);
       let total = 0;
 
-      buttons.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
-      sites.forEach(site => {
-        site.hidden = selected.dataset.region !== 'todas' && site.dataset.region !== selected.dataset.region;
-        if (!site.hidden) total += 1;
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.region === region)));
+      sites.forEach(({ element, region: siteRegion, keywords }) => {
+        element.hidden = (region !== 'todas' && siteRegion !== region) || !terms.every(term => keywords.includes(term));
+        if (!element.hidden) total += 1;
       });
 
-      coverageStatus.textContent = total === 1 ? '1 sede de referencia' : `${total} sedes de referencia`;
-    };
+      const result = total === 1 ? '1 sede de referencia' : `${total} sedes de referencia`;
+      if (coverageStatus.textContent !== result) coverageStatus.textContent = result;
+      coverageList.hidden = total === 0;
+      coverageHelp.dataset.empty = String(total === 0);
+      coverageHelpTitle.textContent = total === 0 ? 'No encontramos sedes con esta búsqueda' : '¿Necesita entregar en otro municipio?';
+      reset.disabled = !search.value && region === 'todas';
+    }
 
-    buttons.forEach(button => button.addEventListener('click', () => showRegion(button)));
-    filters.hidden = false;
-    coverageStatus.hidden = false;
-    showRegion(buttons[0]);
+    buttons.forEach(button => button.addEventListener('click', () => {
+      region = button.dataset.region;
+      updateDirectory();
+    }));
+    search.addEventListener('input', updateDirectory);
+    reset.addEventListener('click', () => {
+      search.value = '';
+      region = 'todas';
+      search.focus();
+      updateDirectory();
+    });
+    updateDirectory();
+    coverageControls.hidden = false;
   }
 
   const form = document.getElementById('contactForm');

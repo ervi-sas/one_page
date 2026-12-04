@@ -6,7 +6,7 @@
   <title>Logística de importaciones y última milla en Colombia | ERVI</title>
   <meta name="description" content="Coordine con ERVI la recepción, el almacenamiento y la entrega de última milla de su mercancía importada en Colombia. Consulte las sedes publicadas de Almagrario.">
   <meta property="og:title" content="Logística de importaciones y última milla en Colombia | ERVI">
-  <meta property="og:image" content="https://ervienterprise.com.co/img/alma-bodega.webp">
+  <meta property="og:image" content="https://ervienterprise.com.co/img/muelles-almagrario-antioquia.webp">
   <meta property="og:description" content="Conozca cómo ERVI coordina su importación en destino, qué capacidades aporta Almagrario y cómo se confirma la cobertura de entrega.">
   <link rel="canonical" href="https://ervienterprise.com.co/logistica/index.html">
   <link rel="icon" type="image/png" href="../img/Favicon_ervi.png">
@@ -61,20 +61,24 @@
         <div class="hero__content">
           <p class="eyebrow">Importaciones desde China</p>
           <h1 id="inicio-titulo">Última milla en <em>Colombia</em></h1>
-          <p class="hero__lead">Coordinamos la recepción y el almacenamiento de su carga importada hasta la entrega final. Confirmamos la ruta según su mercancía, el municipio y el punto de entrega.</p>
+          <p class="hero__lead">Coordinamos la recepción de su carga importada, el almacenamiento que necesite y la entrega en Colombia a su bodega, punto de venta o destinatario final.</p>
           <div class="actions">
-            <a class="button button--light" href="../index.html?servicio=logistica#contacto">Cotizar en Colombia</a>
+            <a class="button button--light" href="#ultima-milla">Elegir punto de entrega</a>
             <a class="button button--outline" href="#cobertura">Ver sedes de Almagrario</a>
           </div>
         </div>
-        <figure class="hero__photo">
-          <img src="../img/alma-bodega-768.webp"
-            srcset="../img/alma-bodega-768.webp 768w, ../img/alma-bodega.webp 1440w"
-            sizes="(max-width: 760px) calc(100vw - 2rem), 48vw"
-            alt="Personal y mercancía en la zona de almacenamiento de una bodega de Almagrario"
-            width="1440" height="992" fetchpriority="high">
-          <figcaption>Bodega de Almagrario, Colombia</figcaption>
-        </figure>
+        <div class="hero__visual">
+          <figure class="hero__photo">
+            <img src="../img/muelles-almagrario-antioquia.webp"
+              alt="Fachada y muelles de carga de Almagrario en Antioquia"
+              width="486" height="272" fetchpriority="high">
+            <figcaption>Muelles de Almagrario, Regional Antioquia</figcaption>
+          </figure>
+          <div class="hero__handoff">
+            <div><strong>Recepción de carga</strong><span>Bodega operativa según la mercancía</span></div>
+            <div><strong>Entrega final</strong><span>Municipio y punto de entrega por confirmar</span></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -114,7 +118,7 @@
           </div>
           <div>
             <h3>Lo que confirmamos en la propuesta</h3>
-            <p>Ruta, alcance de la descarga y condiciones de entrega. Si su operación requiere una constancia de recepción, indíquelo antes del despacho.</p>
+            <p>Ruta, operador de transporte y condiciones de descarga. Si necesita una constancia de recepción, indíquelo antes del despacho.</p>
           </div>
         </div>
       </div>
@@ -125,21 +129,30 @@
         <div class="coverage__heading">
           <div class="section__heading">
             <p class="eyebrow">Directorio de Almagrario</p>
-            <h2 id="cobertura-titulo">Encuentre una sede por regional</h2>
-            <p>Consulte sedes publicadas de Almagrario como punto de referencia. La bodega donde se recibe la carga y el municipio de entrega se validan por separado en la cotización.</p>
+            <h2 id="cobertura-titulo">Encuentre una sede de Almagrario</h2>
+            <p>Consulte sedes de referencia para la recepción de carga. En la propuesta confirmamos la cobertura hasta el destino y, si hace falta almacenamiento, la bodega para su operación.</p>
           </div>
           <a class="text-link" href="https://almagrario.com/cobertura-logistica/">Ver directorio oficial de Almagrario</a>
         </div>
-        <div class="coverage__controls">
-          <div class="coverage__filters" id="coverageFilters" role="group" aria-label="Filtrar sedes por regional" hidden>
-            <button type="button" data-region="todas" aria-controls="coverageList" aria-pressed="true">Todas</button>
-            <button type="button" data-region="antioquia" aria-controls="coverageList" aria-pressed="false">Antioquia</button>
-            <button type="button" data-region="centro" aria-controls="coverageList" aria-pressed="false">Centro</button>
-            <button type="button" data-region="caribe" aria-controls="coverageList" aria-pressed="false">Caribe</button>
-            <button type="button" data-region="occidente" aria-controls="coverageList" aria-pressed="false">Occidente</button>
-            <button type="button" data-region="oriente" aria-controls="coverageList" aria-pressed="false">Oriente</button>
+        <div class="coverage__controls" id="coverageControls" hidden>
+          <div class="coverage__lookup">
+            <label for="coverageSearch">Buscar por ciudad, sede o regional</label>
+            <div class="coverage__input-group">
+              <input id="coverageSearch" type="search" placeholder="Ej. Bogotá, La Estrella o Caribe" autocomplete="off" enterkeyhint="search" aria-controls="coverageList">
+              <button class="coverage__reset" id="coverageReset" type="button" aria-controls="coverageList" disabled>Restablecer</button>
+            </div>
           </div>
-          <p class="coverage__status" id="coverageStatus" role="status" hidden></p>
+          <div class="coverage__control-row">
+            <div class="coverage__filters" id="coverageFilters" role="group" aria-label="Filtrar sedes por regional">
+              <button type="button" data-region="todas" aria-controls="coverageList" aria-pressed="true">Todas</button>
+              <button type="button" data-region="antioquia" aria-controls="coverageList" aria-pressed="false">Antioquia</button>
+              <button type="button" data-region="centro" aria-controls="coverageList" aria-pressed="false">Centro</button>
+              <button type="button" data-region="caribe" aria-controls="coverageList" aria-pressed="false">Caribe</button>
+              <button type="button" data-region="occidente" aria-controls="coverageList" aria-pressed="false">Occidente</button>
+              <button type="button" data-region="oriente" aria-controls="coverageList" aria-pressed="false">Oriente</button>
+            </div>
+            <p class="coverage__status" id="coverageStatus" role="status" aria-atomic="true"></p>
+          </div>
         </div>
         <ul class="coverage__list" id="coverageList" aria-label="Ejemplos de sedes publicadas">
           <li data-region="antioquia">
@@ -179,9 +192,12 @@
             <a class="text-link" href="../index.html?servicio=logistica&amp;destino=Bucaramanga#contacto">Consultar entrega en Bucaramanga</a>
           </li>
         </ul>
-        <div class="coverage__help">
-          <p><strong>¿Su municipio no aparece?</strong> Indique el destino que necesita para que ERVI revise la ruta.</p>
-          <a class="button button--secondary" href="../index.html?servicio=logistica#contacto">Consultar otro destino</a>
+        <div class="coverage__help" id="coverageHelp">
+          <div>
+            <p class="coverage__help-title" id="coverageHelpTitle">¿Necesita entregar en otro municipio?</p>
+            <p>Comparta el punto de entrega y las características de su carga para que ERVI revise la ruta.</p>
+          </div>
+          <a class="button button--secondary" href="../index.html?servicio=logistica#contacto">Consultar destino</a>
         </div>
       </div>
     </section>
@@ -192,11 +208,13 @@
           <div class="section__heading">
             <p class="eyebrow">Operación en destino</p>
             <h2 id="respaldo-titulo">ERVI coordina su importación. Almagrario aporta capacidad logística.</h2>
-            <p>La propuesta identifica a los responsables de su operación, la sede acordada y los servicios que se ejecutarán en Colombia.</p>
+            <p>Almagrario aporta capacidad de bodega. La propuesta indica qué operador se encarga del transporte y la entrega final, además de la sede y los servicios acordados.</p>
           </div>
           <figure class="roles-photo">
-            <img src="../img/muelles-almagrario-antioquia.webp" alt="Fachada y muelles de carga de Almagrario en Antioquia" width="486" height="272" loading="lazy">
-            <figcaption>Muelles de Almagrario, Regional Antioquia</figcaption>
+            <img src="../img/alma-bodega-768.webp"
+              alt="Personal y mercancía en la zona de almacenamiento de una bodega de Almagrario"
+              width="768" height="529" loading="lazy">
+            <figcaption>Zona de almacenamiento de Almagrario</figcaption>
           </figure>
         </div>
         <div class="roles">
@@ -269,13 +287,13 @@
       <div class="shell flow">
         <div class="section__heading">
           <p class="eyebrow">Plan de operación</p>
-          <h2 id="proceso-titulo">De la carga disponible al despacho final</h2>
-          <p>Revisamos el estado de su importación y la ruta antes de proponer una sede, responsables y condiciones de servicio.</p>
+          <h2 id="proceso-titulo">Qué se confirma en cada etapa</h2>
+          <p>Desde el primer contacto definimos la información necesaria para recibir, preparar y entregar su carga en Colombia.</p>
         </div>
         <ol class="steps" id="journeyTrack">
-          <li><div><h3>Conocemos su carga importada</h3><p>Revisamos si ya llegó o está nacionalizada, el tipo de producto, el peso o volumen y los datos del destinatario.</p></div></li>
-          <li><div><h3>Confirmamos sede y cobertura</h3><p>Validamos dónde se puede recibir la carga y cómo se realizará la última milla. La propuesta detalla cobertura, responsables y condiciones.</p></div></li>
-          <li><div><h3>Acordamos recepción y salida</h3><p>Si la carga pasa por bodega, definimos la fecha estimada de llegada, la confirmación de recibido y las condiciones para despacharla.</p></div></li>
+          <li><div><h3>Recepción</h3><p>Revisamos si la mercancía está en tránsito o nacionalizada y si necesita pasar por bodega. Cuando aplica, acordamos la sede y cómo se confirma el ingreso.</p></div></li>
+          <li><div><h3>Despacho</h3><p>Confirmamos el destino, quién realiza el transporte y cómo debe recibirse la carga, incluidas las restricciones de acceso y descarga.</p></div></li>
+          <li><div><h3>Entrega</h3><p>Acordamos quién recibe la importación, qué constancia se requiere y cómo reportar una diferencia, un daño o una entrega pendiente.</p></div></li>
         </ol>
       </div>
     </section>

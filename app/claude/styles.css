@@ -55,10 +55,8 @@ h3 { font-size: 1.3rem; font-weight: 700; }
 .header-inner { min-height: 4.875rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .brand { display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
 .brand img {
-  width: 8.5rem;
-  height: 2.75rem;
-  object-fit: contain;
-  border-radius: .35rem;
+  width: 7.5rem;
+  height: auto;
 }
 .desktop-nav { display: flex; gap: clamp(1.25rem, 3vw, 2.75rem); align-items: center; }
 .desktop-nav a, .mobile-nav a { font-size: .96rem; font-weight: 600; text-decoration: none; }
@@ -402,6 +400,7 @@ address a { color: var(--purple-dark); text-underline-offset: .21em; overflow-wr
 .route-links { display: flex; flex-wrap: wrap; gap: .45rem 1.15rem; }
 
 .footer { background: var(--dark); color: #fff; }
+.footer .brand img { width: 6.75rem; filter: brightness(0) invert(1); }
 .footer-inner { display: grid; grid-template-columns: 1.3fr 1fr auto; align-items: start; gap: 1.35rem; padding-block: 2rem; }
 .footer p { color: var(--on-dark-muted); margin-top: .7rem; }
 .footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
@@ -462,7 +461,7 @@ address a { color: var(--purple-dark); text-underline-offset: .21em; overflow-wr
 }
 @media (max-width: 420px) {
   .form-columns, .footer-inner { grid-template-columns: 1fr; }
-  .header-inner .brand img { width: 7.25rem; height: 2.5rem; }
+  .header-inner .brand img { width: 6.25rem; }
   .form-columns { gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

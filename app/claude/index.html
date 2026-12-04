@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261204-puerto">
+  <link rel="stylesheet" href="styles.css?v=20261204-servicios">
   <script>
     if (['ervienterprise.com.co', 'www.ervienterprise.com.co'].includes(location.hostname)) {
       window._linkedin_partner_id = '10508316';
@@ -97,50 +97,63 @@
     <section class="section import-services" id="servicios" aria-labelledby="imports-title">
       <div class="container">
         <div class="section-heading">
-          <h2 id="imports-title">Servicios de importación</h2>
-          <p>Desde la elección del fabricante hasta la entrega en Colombia, con el alcance definido para cada tramo.</p>
+          <h2 id="imports-title">Servicios de ERVI</h2>
+          <p>Puede cotizar una importación completa o pedir apoyo en la etapa que necesita.</p>
         </div>
-        <div class="service-matrix">
-          <section aria-labelledby="service-origin">
-            <h3 id="service-origin">En China</h3>
-            <div>
-              <h4>Asesoría y búsqueda de fabricantes</h4>
-              <p>Le ayudamos a definir el producto y comparar las ofertas de fabricantes con una misma especificación, cantidades y condiciones de compra.</p>
-              <a class="text-link" href="importaciones/index.html#proveedores">Cómo comparamos proveedores</a>
-            </div>
-            <div>
-              <h4>Inspección en origen</h4>
-              <p>Coordinamos auditoría de fábrica, revisión de muestras, inspección de lotes y supervisión de carga según lo que deba verificar.</p>
-              <a class="text-link" href="importaciones/index.html#inspeccion">Qué revisamos en una inspección</a>
-            </div>
-          </section>
-          <section aria-labelledby="service-transit">
-            <h3 id="service-transit">En tránsito</h3>
-            <div>
-              <h4>Transporte internacional</h4>
-              <p>Revisamos el punto de recogida, la consolidación y el flete aéreo o marítimo según la carga, la ruta y la fecha disponible.</p>
-              <a class="text-link" href="importaciones/index.html#embarque">Cómo preparar un embarque</a>
-            </div>
-            <div>
-              <h4>Aduana y nacionalización</h4>
-              <p>Revisamos la documentación y coordinamos el despacho con el operador de aduanas según el producto y lo acordado.</p>
-              <a class="text-link" href="importaciones/index.html#primera-importacion">Qué preparar antes de importar</a>
-            </div>
-          </section>
-          <section aria-labelledby="service-destination">
-            <h3 id="service-destination">En Colombia</h3>
-            <div>
-              <h4>Recepción y almacenamiento</h4>
-              <p>Si la carga requiere bodega, revisamos la sede disponible y el alcance de inventario y alistamiento.</p>
-              <a class="text-link" href="#objetivo">Conocer la red de Almagrario</a>
-            </div>
-            <div>
-              <h4>Cobertura de última milla</h4>
-              <p>Coordinamos la entrega a bodega, punto de venta o destinatario final. Confirmamos el municipio, el operador y las condiciones de recibo en la propuesta.</p>
-              <a class="text-link" href="logistica/index.html#ultima-milla">Cómo coordinamos la entrega</a>
-            </div>
-          </section>
-        </div>
+        <section class="service-complete" aria-labelledby="service-complete-title">
+          <div>
+            <h3 id="service-complete-title">Importación completa desde China</h3>
+            <p>Coordinamos la búsqueda y verificación del fabricante, el embarque y la nacionalización en Colombia. Si necesita almacenamiento o entrega de última milla, definimos su alcance en la propuesta.</p>
+          </div>
+          <div class="actions">
+            <a class="button button--primary" href="?servicio=importacion#contacto" data-service="importacion">Cotizar importación completa</a>
+            <a class="text-link" href="importaciones/index.html">Ver la guía de importación</a>
+          </div>
+        </section>
+        <section class="service-breakdown" aria-labelledby="service-stages-title">
+          <h3 id="service-stages-title">Servicios por etapa</h3>
+          <div class="service-matrix">
+            <section aria-labelledby="service-origin">
+              <h4 id="service-origin">En China</h4>
+              <div>
+                <h5>Asesoría y búsqueda de fabricantes</h5>
+                <p>Le ayudamos a definir qué necesita comprar y a comparar ofertas con la misma ficha técnica y cantidades.</p>
+                <a class="text-link" href="importaciones/index.html#proveedores">Cómo comparamos proveedores</a>
+              </div>
+              <div>
+                <h5>Inspección de fábricas y mercancía</h5>
+                <p>Según la etapa de compra, coordinamos la auditoría de fábrica, la revisión de muestras, la inspección del lote o la supervisión de carga.</p>
+                <a class="text-link" href="importaciones/index.html#inspeccion">Ver tipos de inspección</a>
+              </div>
+            </section>
+            <section aria-labelledby="service-transit">
+              <h4 id="service-transit">Embarque y aduana</h4>
+              <div>
+                <h5>Transporte internacional</h5>
+                <p>Coordinamos la recogida y el flete aéreo o marítimo. Revisamos si conviene consolidar su carga con otros envíos.</p>
+                <a class="text-link" href="importaciones/index.html#embarque">Cómo preparar un embarque</a>
+              </div>
+              <div>
+                <h5>Aduana y nacionalización</h5>
+                <p>Revisamos qué documentos requiere su mercancía y coordinamos el despacho con el operador de aduanas.</p>
+                <a class="text-link" href="importaciones/index.html#primera-importacion">Qué preparar antes de importar</a>
+              </div>
+            </section>
+            <section aria-labelledby="service-destination">
+              <h4 id="service-destination">Bodega y entrega</h4>
+              <div>
+                <h5>Recepción e inventario</h5>
+                <p>Si necesita almacenar la mercancía en Colombia, revisamos la sede disponible y el alcance de recepción, inventario y preparación de pedidos.</p>
+                <a class="text-link" href="#objetivo">Conocer la red de Almagrario</a>
+              </div>
+              <div>
+                <h5>Entrega de última milla</h5>
+                <p>Coordinamos la entrega a bodega, punto de venta o destinatario final. Confirmamos la cobertura por municipio en la propuesta.</p>
+                <a class="text-link" href="logistica/index.html#coverageHelp">Consultar entrega por municipio</a>
+              </div>
+            </section>
+          </div>
+        </section>
       </div>
     </section>
 

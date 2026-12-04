@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261204-logo">
+  <link rel="stylesheet" href="styles.css?v=20261204-recorrido">
   <script>
     if (['ervienterprise.com.co', 'www.ervienterprise.com.co'].includes(location.hostname)) {
       window._linkedin_partner_id = '10508316';
@@ -39,7 +39,7 @@
       document.head.append(insight);
     }
   </script>
-  <script src="script.js?v=20261204" defer></script>
+  <script src="script.js?v=20261204-entrega" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -52,14 +52,13 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="nav__links" id="navLinks" aria-label="Navegación principal">
-        <a href="../importaciones/index.html">Importaciones</a>
+        <a href="../importaciones/index.html">Guía de importación</a>
         <a href="#ultima-milla">Última milla</a>
         <a href="#cobertura">Cobertura</a>
         <a href="#respaldo">Almagrario</a>
         <a href="#faq">Preguntas</a>
-        <a class="nav__mobile-cta" href="../index.html?servicio=logistica#contacto">Cotizar en Colombia</a>
       </nav>
-      <a href="../index.html?servicio=logistica#contacto" class="button button--primary nav__cta">Cotizar en Colombia</a>
+      <a href="../index.html?servicio=logistica#contacto" class="button button--primary nav__cta">Cotizar</a>
     </div>
   </header>
 
@@ -71,8 +70,8 @@
           <h1 id="inicio-titulo">Última milla en <em>Colombia</em></h1>
           <p class="hero__lead">Coordinamos la recepción de su carga importada, el almacenamiento si hace falta y la entrega a su bodega, punto de venta o destinatario final.</p>
           <div class="actions">
-            <a class="button button--light" href="#preparar-entrega">Preparar una entrega</a>
-            <a class="button button--outline" href="#cobertura">Ver sedes de Almagrario</a>
+            <a class="button button--primary" href="#coverageHelp">Consultar mi municipio</a>
+            <a class="text-link" href="#cobertura">Ver sedes de Almagrario</a>
           </div>
         </div>
         <div class="hero__visual">
@@ -83,9 +82,44 @@
             <figcaption>Muelles de Almagrario, Regional Antioquia</figcaption>
           </figure>
           <div class="hero__handoff">
-            <div><strong>Recepción de carga</strong><span>Bodega operativa según la mercancía</span></div>
-            <div><strong>Entrega final</strong><span>Municipio y punto de entrega por confirmar</span></div>
+            <div><strong>Red de Almagrario</strong><span>Recepción y almacenamiento según la sede</span></div>
+            <div><strong>Última milla</strong><span>Ruta y operador según la propuesta de ERVI</span></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="delivery-quote" aria-labelledby="coverageHelpTitle">
+      <div class="shell">
+        <div class="coverage__help" id="coverageHelp" tabindex="-1">
+          <div>
+            <h2 class="coverage__help-title" id="coverageHelpTitle">Consulte su municipio de entrega</h2>
+            <p>Puede indicar cualquier municipio. En la cotización, ERVI confirma la ruta, quién realizará el transporte y si su carga requiere una sede de almacenamiento.</p>
+          </div>
+          <form class="coverage__quote" id="coverageQuote" action="../index.html#contacto" method="get" aria-labelledby="coverageHelpTitle">
+            <input type="hidden" name="servicio" value="logistica">
+            <div class="coverage__quote-fields">
+              <div>
+                <label for="coverageDestination">Municipio de entrega</label>
+                <input id="coverageDestination" name="destino" maxlength="100" required autocomplete="off" enterkeyhint="go"
+                  pattern="\p{Zs}*\p{L}[\p{L}\p{M}\p{Zs}.’'\-]*(,\p{Zs}*\p{L}[\p{L}\p{M}\p{Zs}.’'\-]*)?\p{Zs}*"
+                  placeholder="Ej. Pereira, Risaralda" aria-describedby="coverageDestinationHint">
+              </div>
+              <div>
+                <label for="coverageDelivery">Tipo de entrega <span>(opcional)</span></label>
+                <div class="coverage__quote-select">
+                  <select id="coverageDelivery" name="entrega">
+                    <option value="">Por definir</option>
+                    <option value="bodega">Bodega</option>
+                    <option value="punto-venta">Punto de venta</option>
+                    <option value="destinatario">Destinatario final</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <p class="coverage__quote-hint" id="coverageDestinationHint">Escriba solo el municipio y, si hace falta, el departamento.</p>
+            <button class="button button--primary" type="submit">Continuar al cotizador</button>
+          </form>
         </div>
       </div>
     </section>
@@ -123,7 +157,7 @@
           <div class="last-mile__prep-intro">
             <h3 id="preparar-entrega-titulo">Prepare el recibo de su carga</h3>
             <p>Estos datos nos permiten revisar el vehículo, la ruta, la ventana de entrega y las condiciones de descarga antes de cotizar.</p>
-            <a class="text-link" href="#coverageHelp">Cotizar con municipio y tipo de entrega</a>
+            <a class="text-link" href="#ejemplo-entrega">Ver un ejemplo de entrega</a>
           </div>
           <dl class="last-mile__checklist">
             <div>
@@ -148,7 +182,7 @@
         <div class="coverage__heading">
           <div class="section__heading">
             <h2 id="cobertura-titulo">Sedes de Almagrario</h2>
-            <p>Estas sedes son una referencia para recibir carga. ERVI valida la ruta hasta el municipio de entrega y confirma la sede si necesita almacenamiento.</p>
+            <p>Consulte una selección de sedes publicadas por Almagrario. Si requiere almacenamiento, ERVI confirma la sede y sus condiciones en la propuesta. La entrega de última milla se consulta por municipio.</p>
           </div>
           <a class="text-link" href="https://almagrario.com/cobertura-logistica/">Ver directorio oficial de Almagrario</a>
         </div>
@@ -171,7 +205,7 @@
             </div>
             <div class="coverage__result">
               <p class="coverage__status" id="coverageStatus" role="status" aria-atomic="true"></p>
-              <button class="coverage__reset" id="coverageUseSearch" type="button" aria-controls="coverageDestination" hidden>Usar búsqueda como destino</button>
+              <button class="coverage__reset" id="coverageUseSearch" type="button" aria-controls="coverageDestination" hidden>Consultar entrega en este municipio</button>
             </div>
           </div>
         </div>
@@ -225,36 +259,7 @@
             <a class="text-link" href="../index.html?servicio=logistica&amp;destino=Bucaramanga#contacto" aria-label="Consultar entrega en Bucaramanga">Consultar entrega</a>
           </li>
         </ul>
-        <div class="coverage__help" id="coverageHelp">
-          <div>
-            <h3 class="coverage__help-title" id="coverageHelpTitle">Cotice una entrega en Colombia</h3>
-            <p>Puede consultar un municipio aunque no figure en el directorio. La propuesta de ERVI confirma el transportador, la sede si hace falta bodega y las condiciones de entrega en destino.</p>
-          </div>
-          <form class="coverage__quote" id="coverageQuote" action="../index.html#contacto" method="get" aria-labelledby="coverageHelpTitle">
-            <input type="hidden" name="servicio" value="logistica">
-            <div class="coverage__quote-fields">
-              <div>
-                <label for="coverageDestination">Municipio de entrega</label>
-                <input id="coverageDestination" name="destino" maxlength="100" required autocomplete="off" enterkeyhint="go"
-                  pattern="\p{Zs}*\p{L}[\p{L}\p{M}\p{Zs}.’'\-]*(,\p{Zs}*\p{L}[\p{L}\p{M}\p{Zs}.’'\-]*)?\p{Zs}*"
-                  placeholder="Ej. Pereira, Risaralda" aria-describedby="coverageDestinationHint">
-              </div>
-              <div>
-                <label for="coverageDelivery">Tipo de entrega <span>(opcional)</span></label>
-                <div class="coverage__quote-select">
-                  <select id="coverageDelivery" name="entrega">
-                    <option value="">Por definir</option>
-                    <option value="bodega">Bodega</option>
-                    <option value="punto-venta">Punto de venta</option>
-                    <option value="destinatario">Destinatario final</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-            <p class="coverage__quote-hint" id="coverageDestinationHint">Escriba solo el municipio y, si hace falta, el departamento.</p>
-            <button class="button button--light" type="submit">Continuar al cotizador</button>
-          </form>
-        </div>
+
       </div>
     </section>
 
@@ -346,10 +351,35 @@
           <p>Desde el primer contacto definimos la información necesaria para recibir, preparar y entregar su carga en Colombia.</p>
         </div>
         <ol class="steps" id="journeyTrack">
-          <li><div><h3>Recepción</h3><p>Con el estado de la importación y los datos de la carga, definimos si requiere bodega. Si aplica, acordamos sede, horarios de ingreso y cómo se registra la mercancía recibida.</p></div></li>
-          <li><div><h3>Despacho</h3><p>Acordamos la ruta, el operador y la preparación necesaria para la salida. Si hay varias entregas, precisamos las cantidades y direcciones de cada punto.</p></div></li>
-          <li><div><h3>Entrega</h3><p>Acordamos quién recibe la carga, las condiciones de descarga y la constancia de entrega. Si hay una novedad, se revisa con la referencia del despacho y el soporte disponible.</p></div></li>
+          <li><div><h3>Retiro de la carga</h3><p>Se confirma dónde está la carga, cuándo queda disponible y quién está autorizado para retirarla. Si el punto de retiro exige cita, se acuerda antes de movilizar el vehículo.</p></div></li>
+          <li><div><h3>Recepción y preparación</h3><p>Si requiere bodega, se acuerdan la sede, el horario de ingreso y el registro de cantidades y estado. Para varias entregas, se definen las referencias y bultos de cada destino.</p></div></li>
+          <li><div><h3>Despacho y entrega</h3><p>La propuesta identifica al transportador. Se acuerdan el acceso, la descarga, quién recibe, qué constancia se entregará y por qué canal se informará una novedad.</p></div></li>
         </ol>
+      </div>
+    </section>
+
+    <section class="section delivery-example" id="ejemplo-entrega" aria-labelledby="delivery-example-title">
+      <div class="shell delivery-example__grid">
+        <div class="section__heading">
+          <p class="eyebrow">Ejemplo ilustrativo</p>
+          <h2 id="delivery-example-title">De bodega a punto de venta</h2>
+          <p>Una empresa necesita entregar 18 cajas de accesorios en un local de Pereira. La carga ya está nacionalizada y el local recibe con cita. Así se podría preparar la operación.</p>
+          <a class="text-link" href="../index.html?servicio=logistica&amp;destino=Pereira%2C%20Risaralda&amp;entrega=punto-venta#contacto">Cotizar una entrega a un local en Pereira</a>
+        </div>
+        <dl class="delivery-example__sheet" aria-label="Datos de la entrega ilustrativa">
+          <div>
+            <dt>Antes del retiro</dt>
+            <dd><strong>ERVI y quien custodia la carga</strong><span>Confirman el punto de recogida, quién autoriza la salida y que las 18 cajas estén listas.</span></dd>
+          </div>
+          <div>
+            <dt>Antes del despacho</dt>
+            <dd><strong>Transportador y punto de venta</strong><span>Confirman la cita, el acceso del vehículo, quién descarga y quién recibirá.</span></dd>
+          </div>
+          <div>
+            <dt>Al recibir</dt>
+            <dd><strong>Persona que recibe y transportador</strong><span>Registran cantidad y estado en la constancia acordada. Si hay una diferencia, comparten la referencia y el soporte por el canal definido.</span></dd>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -376,6 +406,10 @@
           <details>
             <summary>¿Pueden entregar en un municipio sin sede publicada?</summary>
             <p>Indique el municipio, el punto de entrega y el tipo de carga. ERVI revisa la ruta y le confirma la cobertura en la cotización.</p>
+          </details>
+          <details>
+            <summary>¿Qué comprobante recibiré al finalizar la entrega?</summary>
+            <p>La propuesta indica qué constancia puede emitir el transportador. Puede acordar que registre fecha, persona que recibió, cantidad entregada y observaciones de recibo.</p>
           </details>
           <details>
             <summary>¿Qué hago si encuentro daños o faltantes al recibir?</summary>

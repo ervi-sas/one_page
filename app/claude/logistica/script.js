@@ -34,8 +34,6 @@
   const reset = document.getElementById('coverageReset');
   const coverageList = document.getElementById('coverageList');
   const coverageStatus = document.getElementById('coverageStatus');
-  const coverageHelp = document.getElementById('coverageHelp');
-  const coverageHelpTitle = document.getElementById('coverageHelpTitle');
   const coverageUseSearch = document.getElementById('coverageUseSearch');
   const coverageDestination = document.getElementById('coverageDestination');
 
@@ -44,7 +42,7 @@
     .trim()
     .replace(/ *, */g, ', ');
 
-  if (coverageControls && filters && search && reset && coverageList && coverageStatus && coverageHelp && coverageHelpTitle && coverageUseSearch && coverageDestination) {
+  if (coverageControls && filters && search && reset && coverageList && coverageStatus && coverageUseSearch && coverageDestination) {
     const normalize = value => value.normalize('NFD')
       .replace(/\p{M}/gu, '')
       .toLocaleLowerCase('es-CO')
@@ -71,11 +69,9 @@
         if (!element.hidden) total += 1;
       });
 
-      const result = total === 1 ? '1 sede de referencia' : `${total} sedes de referencia`;
+      const result = total === 0 ? 'Sin coincidencias en el directorio' : total === 1 ? '1 sede de referencia' : `${total} sedes de referencia`;
       if (coverageStatus.textContent !== result) coverageStatus.textContent = result;
       coverageList.hidden = total === 0;
-      coverageHelp.dataset.empty = String(total === 0);
-      coverageHelpTitle.textContent = total === 0 ? 'Indique el municipio de entrega' : 'Cotice una entrega en Colombia';
       const canUseSearch = total === 0 && search.value.length <= coverageDestination.maxLength && destinationPattern.test(search.value);
       destinationSuggestion = canUseSearch ? normalizeDestination(search.value) : '';
       coverageUseSearch.hidden = !destinationSuggestion;

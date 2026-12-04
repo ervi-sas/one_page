@@ -47,6 +47,7 @@
   const contactFields = document.getElementById('quoteContactFields');
   const confirmation = document.getElementById('quoteConfirmation');
   const service = document.getElementById('service');
+  const inspectionDetails = document.getElementById('quoteInspectionDetails');
   const messageField = document.getElementById('message');
   const productLink = document.getElementById('productLink');
   const destinationField = document.getElementById('destination');
@@ -60,37 +61,51 @@
   const cargoStateField = document.getElementById('cargoState');
   const deliveryGroup = document.getElementById('deliveryField');
   const deliveryField = document.getElementById('delivery');
-  const accessField = document.getElementById('access');
   const formNote = document.getElementById('formNote');
   const summary = document.getElementById('quoteSummary');
   const copyStatus = document.getElementById('quoteCopyStatus');
+  const messageLabel = document.getElementById('quoteMessageLabel');
   const messageHint = document.getElementById('messageHint');
+  const routeTitle = document.getElementById('quoteRouteTitle');
+  const routeHint = document.getElementById('quoteRouteHint');
   const fieldError = document.getElementById('quoteFieldError');
 
   const services = new Map([
     ['importacion', {
       label: 'Importación completa de China a Colombia',
-      hint: 'Cuéntenos qué producto quiere importar, si ya tiene proveedor y en qué ciudad de Colombia quiere recibir la carga.'
+      prompt: '¿Qué quiere importar?',
+      hint: 'Indique el producto, qué cantidad necesita y si ya tiene proveedor en China.',
+      routeTitle: 'Origen, embarque y destino',
+      routeHint: 'Indique hasta dónde necesita que coordinemos la operación y la fecha objetivo, si la conoce.'
     }],
     ['asesoria', {
       label: 'Asesoría de importación',
-      hint: 'Indique qué quiere importar y qué necesita confirmar para avanzar con la compra.'
+      prompt: '¿Qué necesita confirmar antes de comprar?',
+      hint: 'Indique el producto y la decisión en la que necesita ayuda, como requisitos de importación, costos o tiempos.'
     }],
     ['busqueda', {
       label: 'Búsqueda de fabricante',
-      hint: 'Describa el producto, su uso y las especificaciones que conozca. Puede incluir una referencia o un enlace.'
+      prompt: '¿Qué necesita que fabrique el proveedor?',
+      hint: 'Incluya el uso, las especificaciones y la cantidad por referencia. Indique si necesita una muestra o personalización.'
     }],
     ['inspeccion', {
       label: 'Verificación de proveedor, muestra o lote',
-      hint: 'Indique qué quiere verificar y en qué etapa está el pedido. Puede añadir la ciudad de la fábrica si la conoce.'
+      prompt: '¿Qué necesita comprobar?',
+      hint: 'Indique el producto, el estado del pedido y el criterio de revisión que le interesa, como una medida, el empaque o la capacidad de la fábrica.'
     }],
     ['embarque', {
       label: 'Embarque internacional',
-      hint: 'Describa el tipo de carga. En Datos de ruta y carga puede indicar la recogida, las medidas y si necesita coordinación de aduana.'
+      prompt: '¿Qué carga necesita embarcar?',
+      hint: 'Describa el producto y su empaque. Mencione si la carga requiere un manejo especial.',
+      routeTitle: 'Ruta y condiciones de embarque',
+      routeHint: 'Indique los puntos de recogida y entrega, las medidas de la carga y las fechas que ya conozca.'
     }],
     ['logistica', {
       label: 'Logística de importaciones y última milla',
-      hint: 'Indique si la carga viene en tránsito o ya está nacionalizada, dónde está y adónde debe llegar. Mencione si requiere cita, apoyo de descarga o comprobante de entrega.'
+      prompt: '¿Qué mercancía necesita entregar?',
+      hint: 'Describa la carga y cualquier manejo que necesite antes de entregarla, como almacenamiento o preparación de pedidos.',
+      routeTitle: 'Municipio, carga y recepción',
+      routeHint: 'Indique el municipio, el tipo de entrega y las condiciones de recepción. Revisaremos la cobertura de esa operación.'
     }],
     ['other', {
       label: 'Otra consulta',
@@ -103,12 +118,17 @@
     ['destinatario', 'Destinatario final']
   ]);
   const defaultService = service.value;
+  const defaultMessageLabel = messageLabel.textContent;
   const defaultHint = messageHint.textContent;
+  const defaultRouteTitle = routeTitle.textContent;
+  const defaultRouteHint = routeHint.textContent;
   const reviewTitle = contactTitle.textContent;
   const measureFormatter = new Intl.NumberFormat('es-CO', { maximumSignificantDigits: 15 });
+  const dateFormatter = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long', timeZone: 'UTC' });
   const confirmationStep = 3;
   let currentStep = 1;
   let isSubmitting = false;
+  let summaryText = '';
   let autofilledFields = new WeakMap();
   let invalidField;
   let originalDescription;
@@ -141,12 +161,15 @@
     const data = new FormData(form);
     return {
       serviceLabel: services.get(service.value)?.label,
+      inspectionType: data.get('inspectionType'),
+      factoryCity: String(data.get('factoryCity') ?? '').trim(),
       origin: String(data.get('origin') ?? '').trim(),
       destination: String(data.get('destination') ?? '').trim(),
       readyDate: readyDateField ? data.get('readyDate') : '',
       cargoState: cargoStateField ? data.get('cargoState') : '',
-      delivery: deliveryTypes.get(deliveryField?.disabled ? '' : deliveryField?.value),
+      delivery: deliveryTypes.get(data.get('delivery')),
       access: String(data.get('access') ?? '').trim(),
+      deliveryDate: data.get('deliveryDate'),
       quantity: String(data.get('quantity') ?? '').trim(),
       weight: data.get('weight'),
       volume: data.get('volume'),
@@ -157,25 +180,49 @@
     };
   }
 
-  function formatRequestDetails(details) {
-    const { serviceLabel, origin, destination, readyDate, cargoState, delivery, access,
-      quantity, weight, volume, pickup, customs, productLink, message } = details;
+  function getRequestRows(details) {
+    const { serviceLabel, inspectionType, factoryCity, origin, destination, readyDate, cargoState, delivery, access,
+      deliveryDate, quantity, weight, volume, pickup, customs, productLink, message } = details;
     return [
-      serviceLabel && `Servicio solicitado: ${serviceLabel}`,
-      origin && `Ciudad de recogida: ${origin}`,
-      destination && `Destino: ${destination}`,
-      pickup && `Recogida en origen: ${pickup}`,
-      customs && `Aduana: ${customs}`,
-      readyDate && `Fecha estimada de disponibilidad: ${readyDate}`,
-      cargoState && `Estado de la carga: ${cargoState}`,
-      delivery && `Punto de entrega: ${delivery}`,
-      access && `Requisitos de entrega: ${access}`,
-      quantity && `Bultos o unidades: ${quantity}`,
-      weight && `Peso bruto: ${measureFormatter.format(Number(weight))} kg`,
-      volume && `Volumen: ${measureFormatter.format(Number(volume))} m³`,
-      productLink && `Enlace del producto: ${productLink}`,
-      message
-    ].filter(Boolean).join('\n');
+      ['Servicio solicitado', serviceLabel],
+      ['Tipo de revisión', inspectionType],
+      ['Ciudad de la fábrica', factoryCity],
+      ['Ciudad de recogida', origin],
+      ['Destino', destination],
+      ['Recogida en origen', pickup],
+      ['Aduana', customs],
+      ['Fecha estimada de disponibilidad', readyDate, describeDate(readyDate)],
+      ['Estado de la carga', cargoState],
+      ['Punto de entrega', delivery],
+      ['Requisitos de entrega', access],
+      ['Fecha objetivo de entrega', deliveryDate, describeDate(deliveryDate)],
+      ['Bultos o unidades', quantity],
+      ['Peso bruto', weight && `${measureFormatter.format(Number(weight))} kg`],
+      ['Volumen', volume && `${measureFormatter.format(Number(volume))} m³`],
+      ['Enlace del producto', productLink],
+      ['', message]
+    ].filter(([, value]) => value);
+  }
+
+  function describeDate(value) {
+    if (!value) return '';
+    const date = new Date(`${value}T00:00:00Z`);
+    return Number.isNaN(date.getTime()) ? value : dateFormatter.format(date);
+  }
+
+  function renderSummary(rows) {
+    summaryText = rows.map(([label, value]) => label ? `${label}: ${value}` : value).join('\n');
+    summary.replaceChildren(...rows.map(([label, value, displayValue]) => {
+      const row = document.createElement('div');
+      const term = document.createElement('dt');
+      const description = document.createElement('dd');
+      term.textContent = label || 'Descripción de la operación';
+      description.textContent = displayValue ?? value;
+      if (!label) row.className = 'quote-summary-message';
+      row.append(term, description);
+      return row;
+    }));
+    if (copyStatus) copyStatus.textContent = '';
   }
 
   function clearFieldError() {
@@ -232,7 +279,11 @@
   }
 
   function updateGuidance() {
-    messageHint.textContent = services.get(service.value)?.hint ?? defaultHint;
+    const guidance = services.get(service.value);
+    messageLabel.textContent = guidance?.prompt ?? defaultMessageLabel;
+    messageHint.textContent = guidance?.hint ?? defaultHint;
+    routeTitle.textContent = guidance?.routeTitle ?? defaultRouteTitle;
+    routeHint.textContent = guidance?.routeHint ?? defaultRouteHint;
     const shipment = isShipment(service.value);
     const logistics = service.value === 'logistica';
     for (const [field, applicable] of [[readyDateField, shipment], [cargoStateField, logistics]]) {
@@ -240,7 +291,11 @@
       field.disabled = !applicable;
       field.parentElement.hidden = field.disabled;
     }
-    for (const [group, applicable] of [[cargoMeasures, shipment || logistics], [shipmentScope, shipment]]) {
+    for (const [group, applicable] of [
+      [inspectionDetails, service.value === 'inspeccion'],
+      [cargoMeasures, shipment || logistics],
+      [shipmentScope, shipment]
+    ]) {
       group.hidden = !applicable;
       group.querySelectorAll('input, select').forEach((field) => { field.disabled = !applicable; });
     }
@@ -262,6 +317,12 @@
     return /^(?:0|[1-9]\d{0,5})(?:\.\d{1,6})?$/.test(volume) && Number(volume) > 0 ? volume : '';
   }
 
+  function readRequestedBoxes(params) {
+    const raw = params.get('cajas') ?? '';
+    const count = Number(raw);
+    return /^[1-9]\d{0,15}$/.test(raw) && Number.isSafeInteger(count) ? count : 0;
+  }
+
   function syncPrefill(field, value) {
     const current = field.value;
     const previous = autofilledFields.get(field);
@@ -279,8 +340,7 @@
     if (!deliveryField || !deliveryGroup) return false;
     const applicable = isShipment(selection) || selection === 'logistica';
     deliveryGroup.hidden = !applicable;
-    deliveryField.disabled = !applicable;
-    if (accessField) accessField.disabled = !applicable;
+    deliveryGroup.querySelectorAll('input, select').forEach((field) => { field.disabled = !applicable; });
     return syncPrefill(deliveryField, applicable && deliveryTypes.has(requested) ? requested : '');
   }
 
@@ -293,7 +353,9 @@
     const deliveryChanged = syncRequestedDelivery(selection, params.get('entrega'));
     const volume = readRequestedVolume(params);
     const volumeChanged = volume ? syncPrefill(volumeField, volume) : false;
-    if (currentStep === confirmationStep || (currentStep === 2 && (selection !== service.value || destinationChanged || deliveryChanged || volumeChanged))) {
+    const boxes = readRequestedBoxes(params);
+    const quantityChanged = boxes ? syncPrefill(quantityField, boxes === 1 ? '1 caja' : `${boxes} cajas`) : false;
+    if (currentStep === confirmationStep || (currentStep === 2 && (selection !== service.value || destinationChanged || deliveryChanged || volumeChanged || quantityChanged))) {
       showStep(1, false);
     }
     service.value = selection;
@@ -304,8 +366,7 @@
     updateDetailValidity();
     [weightField, volumeField].forEach(updateMeasureValidity);
     if (!validateStep(detailsStep)) return;
-    summary.textContent = formatRequestDetails(readDetails());
-    if (copyStatus) copyStatus.textContent = '';
+    renderSummary(getRequestRows(readDetails()));
     setNote();
     showStep(2);
   }
@@ -318,13 +379,14 @@
   window.addEventListener('popstate', syncQuoteFromLocation);
   routeDetails?.addEventListener('invalid', () => { routeDetails.open = true; }, true);
   form.addEventListener('input', ({ target }) => {
-    if (target === volumeField || target === destinationField || target === deliveryField) {
+    if (target === volumeField || target === quantityField || target === destinationField || target === deliveryField) {
       autofilledFields.set(target, null);
     }
-    if (target === volumeField) {
+    if (target === volumeField || target === quantityField) {
       const url = new URL(location.href);
-      if (url.searchParams.has('volumen') && url.searchParams.get('volumen') !== volumeField.value) {
-        url.searchParams.delete('volumen');
+      const parameter = target === volumeField ? 'volumen' : 'cajas';
+      if (url.searchParams.has(parameter)) {
+        url.searchParams.delete(parameter);
         history.replaceState(history.state, '', url);
       }
     }
@@ -359,17 +421,16 @@
   });
   newButton.addEventListener('click', () => {
     const url = new URL(location.href);
-    for (const key of ['servicio', 'destino', 'entrega', 'volumen']) url.searchParams.delete(key);
+    for (const key of ['servicio', 'destino', 'entrega', 'volumen', 'cajas']) url.searchParams.delete(key);
     if (url.href !== location.href) history.replaceState(history.state, '', url);
-    summary.textContent = '';
-    if (copyStatus) copyStatus.textContent = '';
+    renderSummary([]);
     if (routeDetails) routeDetails.open = false;
     showStep(1);
     syncQuoteFromLocation();
   });
   copyButton?.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(summary.textContent);
+      await navigator.clipboard.writeText(summaryText);
       copyStatus.textContent = 'Resumen copiado.';
     } catch {
       copyStatus.textContent = 'Seleccione el texto del resumen para copiarlo manualmente.';
@@ -411,6 +472,8 @@
       else url.searchParams.delete('destino');
       const volume = isShipment(requested) ? readRequestedVolume(routeParams) : '';
       if (volume) url.searchParams.set('volumen', volume);
+      const boxes = isShipment(requested) ? readRequestedBoxes(routeParams) : 0;
+      if (boxes) url.searchParams.set('cajas', String(boxes));
       const delivery = routeParams.get('entrega');
       if ((requested === 'logistica' || isShipment(requested)) && deliveryTypes.has(delivery)) {
         url.searchParams.set('entrega', delivery);
@@ -444,11 +507,13 @@
     if (!validateStep(contactStep)) return;
 
     const data = new FormData(form);
+    const requestRows = getRequestRows(readDetails());
+    renderSummary(requestRows);
     const payload = {
       name: String(data.get('name') ?? '').trim(),
       email: String(data.get('email') ?? '').trim(),
       company: String(data.get('company') ?? '').trim(),
-      message: formatRequestDetails(readDetails())
+      message: summaryText
     };
 
     isSubmitting = true;
@@ -476,9 +541,8 @@
     }
 
     trackQuoteConversion();
-    summary.textContent = payload.message;
-    if (copyStatus) copyStatus.textContent = '';
     form.reset();
+    updateGuidance();
     autofilledFields = new WeakMap();
     setNote();
     showStep(confirmationStep);

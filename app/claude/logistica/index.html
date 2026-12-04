@@ -89,7 +89,7 @@
             <p class="eyebrow">Tipos de entrega</p>
             <h2 id="ultima-milla-titulo">¿Dónde necesita recibir su mercancía?</h2>
           </div>
-          <p>Puede solicitar este tramo si su importación está en tránsito o ya fue nacionalizada. Elija el tipo de entrega para comenzar la cotización.</p>
+          <p>Coordinamos la entrega después de la nacionalización. Puede cotizarla mientras su carga está en tránsito o si la mercancía ya está en Colombia.</p>
         </div>
         <div class="last-mile__choices">
           <article>
@@ -111,16 +111,27 @@
             <a class="button button--secondary" href="../index.html?servicio=logistica&amp;entrega=destinatario#contacto">Cotizar entrega al destinatario</a>
           </article>
         </div>
-        <div class="last-mile__details" aria-label="Datos de la entrega">
-          <div>
-            <h3>Lo que debe compartir</h3>
-            <p>Municipio, dirección, número de bultos o palés, peso o volumen y fecha objetivo. Indique si ya cuenta con un horario de recibo.</p>
+        <section class="last-mile__details" id="preparar-entrega" aria-labelledby="preparar-entrega-titulo">
+          <div class="last-mile__prep-intro">
+            <h3 id="preparar-entrega-titulo">Prepare el recibo de su carga</h3>
+            <p>Estos datos nos permiten revisar el vehículo, la ruta, la ventana de entrega y las condiciones de descarga antes de cotizar.</p>
+            <a class="text-link" href="#coverageHelp">Cotizar con municipio y tipo de entrega</a>
           </div>
-          <div>
-            <h3>Lo que confirmamos en la propuesta</h3>
-            <p>Ruta, operador de transporte y condiciones de descarga. Si necesita una constancia de recepción, indíquelo antes del despacho.</p>
-          </div>
-        </div>
+          <dl class="last-mile__checklist">
+            <div>
+              <dt>Carga lista para despachar</dt>
+              <dd>Producto, estado de nacionalización, número de bultos o palés, peso y volumen aproximados.</dd>
+            </div>
+            <div>
+              <dt>Acceso y cita</dt>
+              <dd>Dirección de cada punto, horario, cita, disponibilidad de muelle y restricciones del vehículo.</dd>
+            </div>
+            <div>
+              <dt>Responsable de recibir</dt>
+              <dd>Quién confirma la entrega, qué constancia necesita y a quién se reportan faltantes o daños.</dd>
+            </div>
+          </dl>
+        </section>
       </div>
     </section>
 
@@ -194,19 +205,32 @@
         </ul>
         <div class="coverage__help" id="coverageHelp">
           <div>
-            <h3 class="coverage__help-title" id="coverageHelpTitle">¿Necesita entregar en otro municipio?</h3>
-            <p>Indique su destino. Revisaremos la ruta, la carga importada y las condiciones de entrega al cotizar.</p>
+            <h3 class="coverage__help-title" id="coverageHelpTitle">Cotice una entrega en Colombia</h3>
+            <p>Puede consultar cualquier municipio, aunque no aparezca en el directorio. ERVI valida en la propuesta la ruta, la carga y las condiciones de entrega.</p>
           </div>
-          <form class="coverage__quote" id="coverageQuote" action="../index.html#contacto" method="get" aria-label="Cotizar entrega en otro municipio">
+          <form class="coverage__quote" id="coverageQuote" action="../index.html#contacto" method="get" aria-labelledby="coverageHelpTitle">
             <input type="hidden" name="servicio" value="logistica">
-            <label for="coverageDestination">Municipio de entrega</label>
             <div class="coverage__quote-fields">
-              <input id="coverageDestination" name="destino" maxlength="100" required autocomplete="off" enterkeyhint="go"
-                pattern=" *\p{L}[\p{L}\p{M} .’'\-]*(, *\p{L}[\p{L}\p{M} .’'\-]*)? *"
-                placeholder="Ej. Pereira, Risaralda" aria-describedby="coverageDestinationHint">
-              <button class="button button--light" type="submit">Cotizar este municipio</button>
+              <div>
+                <label for="coverageDestination">Municipio de entrega</label>
+                <input id="coverageDestination" name="destino" maxlength="100" required autocomplete="off" enterkeyhint="go"
+                  pattern=" *\p{L}[\p{L}\p{M} .’'\-]*(, *\p{L}[\p{L}\p{M} .’'\-]*)? *"
+                  placeholder="Ej. Pereira, Risaralda" aria-describedby="coverageDestinationHint">
+              </div>
+              <div>
+                <label for="coverageDelivery">Tipo de entrega <span>(opcional)</span></label>
+                <div class="coverage__quote-select">
+                  <select id="coverageDelivery" name="entrega">
+                    <option value="">Por definir</option>
+                    <option value="bodega">Bodega</option>
+                    <option value="punto-venta">Punto de venta</option>
+                    <option value="destinatario">Destinatario final</option>
+                  </select>
+                </div>
+              </div>
             </div>
             <p class="coverage__quote-hint" id="coverageDestinationHint">Escriba solo el municipio y, si hace falta, el departamento.</p>
+            <button class="button button--light" type="submit">Continuar al cotizador</button>
           </form>
         </div>
       </div>
@@ -343,18 +367,22 @@
       </div>
     </section>
 
-    <section class="section contact" id="contacto">
+    <section class="section contact" id="contacto" aria-labelledby="contacto-titulo">
       <div class="shell contact__grid">
         <div>
           <p class="eyebrow">Contacto comercial</p>
-          <h2>Hablemos de su importación</h2>
-          <p>Para cotizar, comparta qué importa, en qué estado está la carga, su peso o volumen y el municipio de entrega. Si prefiere que le contactemos, deje sus datos aquí.</p>
-          <a class="button button--light" href="../index.html?servicio=logistica#contacto">Describir mi mercancía y destino</a>
+          <h2 id="contacto-titulo">¿Necesita ayuda con su entrega?</h2>
+          <p>Deje sus datos para que el equipo comercial se comunique con usted y le ayude a definir la operación de su carga importada.</p>
+          <div class="contact__quote-route">
+            <h3>¿Ya tiene los datos de la carga?</h3>
+            <p>Comparta el estado de su importación, las cantidades y el destino para que podamos revisar el alcance de la propuesta.</p>
+            <a class="button button--light" href="../index.html?servicio=logistica#contacto">Abrir el cotizador detallado</a>
+          </div>
           <a class="text-link" href="mailto:comercial@ervi.com.co">comercial@ervi.com.co</a>
         </div>
-        <form class="form" id="contactForm" method="post">
+        <form class="form" id="contactForm" method="post" aria-labelledby="contacto-formulario-titulo">
           <fieldset>
-            <legend>Datos de contacto</legend>
+            <legend id="contacto-formulario-titulo">Solicitar que ERVI me contacte</legend>
             <label for="nombre">Nombre</label>
             <input id="nombre" name="nombre" autocomplete="name" pattern=".*\S.*" required>
             <label for="empresa">Empresa</label>
@@ -371,7 +399,7 @@
               <a class="text-link" id="privacidad" href="https://tienda.ervi.com.co/policies/privacy-policy">Consultar la política de privacidad</a>
             </div>
           </div>
-          <button class="button button--primary" type="submit" disabled>Solicitar contacto comercial</button>
+          <button class="button button--primary" type="submit" disabled>Enviar datos de contacto</button>
           <noscript><p>Puede enviar su consulta a <a href="mailto:comercial@ervi.com.co">comercial@ervi.com.co</a>.</p></noscript>
           <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
         </form>

@@ -34,7 +34,6 @@
       <a href="#contenido" aria-current="page">Importaciones</a>
       <a href="../logistica/index.html">Logística en Colombia</a>
       <a href="../index.html#objetivo">Almagrario</a>
-      <a href="../index.html#contacto">Cotizar</a>
     </nav>
   </header>
 
@@ -150,25 +149,34 @@
         </div>
         <section class="import-volume" id="volumen-carga" aria-labelledby="import-volume-title">
           <h3 id="import-volume-title">Calcule el volumen de su carga</h3>
-          <p>Reemplace los valores del ejemplo por las medidas exteriores en centímetros de sus cajas.</p>
+          <p>Use las medidas exteriores en centímetros. Añada un grupo por cada tamaño de caja.</p>
           <form id="import-volume-form" hidden>
-            <div class="import-volume__fields">
-              <label for="import-box-count">Cajas <input id="import-box-count" name="cantidad" type="number" min="1" step="1" value="50" required></label>
-              <label for="import-box-length">Largo (cm) <input id="import-box-length" name="largo" type="number" min="0.01" step="any" value="60" required></label>
-              <label for="import-box-width">Ancho (cm) <input id="import-box-width" name="ancho" type="number" min="0.01" step="any" value="40" required></label>
-              <label for="import-box-height">Alto (cm) <input id="import-box-height" name="alto" type="number" min="0.01" step="any" value="40" required></label>
+            <div class="import-volume__groups">
+              <fieldset class="import-volume__group">
+                <legend>Grupo 1</legend>
+                <div class="import-volume__fields">
+                  <label for="import-box-count">Cajas <input id="import-box-count" name="cantidad" type="number" inputmode="numeric" min="1" step="1" value="50" required></label>
+                  <label for="import-box-length">Largo (cm) <input id="import-box-length" name="largo" type="number" inputmode="decimal" min="0.01" step="any" value="60" required></label>
+                  <label for="import-box-width">Ancho (cm) <input id="import-box-width" name="ancho" type="number" inputmode="decimal" min="0.01" step="any" value="40" required></label>
+                  <label for="import-box-height">Alto (cm) <input id="import-box-height" name="alto" type="number" inputmode="decimal" min="0.01" step="any" value="40" required></label>
+                </div>
+                <div class="import-volume__group-footer">
+                  <p class="import-volume__subtotal" hidden>Subtotal <strong></strong></p>
+                  <button class="import-volume__remove" type="button" aria-label="Quitar grupo 1" hidden>Quitar grupo</button>
+                </div>
+              </fieldset>
             </div>
             <div class="import-volume__actions">
-              <button class="button button--secondary" type="submit">Calcular m³</button>
-              <output for="import-box-count import-box-length import-box-width import-box-height" aria-live="polite"></output>
+              <button class="button button--secondary import-volume__add" type="button">Añadir otro tamaño</button>
+              <button class="button button--primary" type="submit">Calcular total</button>
             </div>
+            <output class="import-volume__result" aria-live="polite" aria-atomic="true"></output>
             <div class="import-volume__transfer" hidden>
-              <a class="button button--primary" href="../index.html?servicio=embarque#contacto">Llevar volumen a cotización <span aria-hidden="true">→</span></a>
+              <a class="button button--secondary" href="../index.html?servicio=embarque#contacto">Llevar total a cotización <span aria-hidden="true">→</span></a>
               <p>Podrá editar el dato y agregar el peso bruto antes de enviar.</p>
             </div>
           </form>
-          <noscript><p>Multiplique las cuatro cifras y divida por 1.000.000. Para las 50 cajas del ejemplo, el total es 4,8 m³.</p></noscript>
-          <p class="import-volume__note">Si las cajas tienen distintos tamaños, repita el cálculo para cada grupo y sume los resultados.</p>
+          <noscript><p>Para cada tamaño, multiplique el número de cajas por el largo, el ancho y el alto en centímetros. Divida por 1.000.000 y sume los resultados.</p></noscript>
         </section>
       </div>
       <div class="import-freight__tools">
@@ -187,9 +195,9 @@
         <div class="import-modes">
           <h3>Qué comparar según la carga</h3>
           <dl>
-            <div><dt>Pocas cajas o pallets</dt><dd>Evalúe marítimo consolidado (LCL). Incluya consolidación y gastos en destino al comparar el flete.</dd></div>
-            <div><dt>Carga que requiere espacio exclusivo</dt><dd>Evalúe contenedor completo (FCL) y compare el costo de retiro, descarga y devolución.</dd></div>
-            <div><dt>Fecha de entrega prioritaria</dt><dd>Evalúe transporte aéreo. Compare el peso cobrable y el tránsito hasta su destino en Colombia.</dd></div>
+            <div><dt>Marítimo consolidado (LCL)</dt><dd>Compare el flete, la consolidación y los gastos de manejo en destino.</dd></div>
+            <div><dt>Contenedor exclusivo (FCL)</dt><dd>Incluya el retiro, la descarga y la devolución del contenedor.</dd></div>
+            <div><dt>Transporte aéreo</dt><dd>Compare el peso cobrable y el tránsito completo hasta la entrega.</dd></div>
           </dl>
         </div>
       </div>

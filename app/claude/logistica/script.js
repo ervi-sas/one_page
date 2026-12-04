@@ -65,7 +65,7 @@
       if (coverageStatus.textContent !== result) coverageStatus.textContent = result;
       coverageList.hidden = total === 0;
       coverageHelp.dataset.empty = String(total === 0);
-      coverageHelpTitle.textContent = total === 0 ? 'Indique el municipio de entrega' : '¿Necesita entregar en otro municipio?';
+      coverageHelpTitle.textContent = total === 0 ? 'Indique el municipio de entrega' : 'Cotice una entrega en Colombia';
       reset.disabled = !search.value && region === 'todas';
     }
 
@@ -87,6 +87,9 @@
   const coverageQuote = document.getElementById('coverageQuote');
   const coverageDestination = document.getElementById('coverageDestination');
   if (coverageQuote && coverageDestination) {
+    coverageQuote.addEventListener('formdata', ({ formData }) => {
+      if (!formData.get('entrega')) formData.delete('entrega');
+    });
     coverageQuote.addEventListener('submit', () => {
       coverageDestination.value = coverageDestination.value.normalize('NFC')
         .trim()

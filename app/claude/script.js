@@ -35,9 +35,12 @@
   const nextButton = form.querySelector('[data-quote-next]');
   const backButton = form.querySelector('[data-quote-back]');
   const copyButton = form.querySelector('[data-copy-summary]');
+  const newButton = form.querySelector('[data-quote-new]');
   const stepLabel = document.getElementById('quoteStepLabel');
   const detailsTitle = document.getElementById('quoteStep1Title');
   const contactTitle = document.getElementById('quoteStep2Title');
+  const contactFields = document.getElementById('quoteContactFields');
+  const confirmation = document.getElementById('quoteConfirmation');
   const service = document.getElementById('service');
   const messageField = document.getElementById('message');
   const productLink = document.getElementById('productLink');
@@ -84,10 +87,12 @@
   ]);
   const defaultService = service.value;
   const defaultHint = messageHint.textContent;
+  const reviewTitle = contactTitle.textContent;
   const volumeFormatter = new Intl.NumberFormat('es-CO', {
     maximumFractionDigits: 6,
     useGrouping: false
   });
+  const confirmationStep = 3;
   let currentStep = 1;
   let isSubmitting = false;
   let autofilledFields = new WeakMap();
@@ -102,9 +107,16 @@
 
   function showStep(number, focus = true) {
     currentStep = number;
+    const confirmed = number === confirmationStep;
     detailsStep.hidden = number !== 1;
-    contactStep.hidden = number !== 2;
-    stepLabel.textContent = `Paso ${number} de 2`;
+    contactStep.hidden = number === 1;
+    stepLabel.hidden = confirmed;
+    stepLabel.textContent = confirmed ? '' : `Paso ${number} de 2`;
+    contactTitle.textContent = confirmed ? 'Solicitud enviada' : reviewTitle;
+    contactFields.hidden = confirmed;
+    contactFields.disabled = confirmed;
+    confirmation.hidden = !confirmed;
+    newButton.hidden = !confirmed;
     if (focus) (number === 1 ? detailsTitle : contactTitle).focus();
   }
 
@@ -219,7 +231,9 @@
     const deliveryChanged = syncRequestedDelivery(selection, params.get('entrega'));
     const volume = selection === 'embarque' ? readRequestedVolume(params) : '';
     const quantityChanged = syncPrefill(quantityField, volume ? `${volumeFormatter.format(Number(volume))} m³` : '');
-    if (currentStep === 2 && (selection !== service.value || destinationChanged || deliveryChanged || quantityChanged)) showStep(1, false);
+    if (currentStep === confirmationStep || (currentStep === 2 && (selection !== service.value || destinationChanged || deliveryChanged || quantityChanged))) {
+      showStep(1, false);
+    }
     service.value = selection;
     updateGuidance();
   }
@@ -255,6 +269,16 @@
   backButton.addEventListener('click', () => {
     setNote();
     showStep(1);
+  });
+  newButton.addEventListener('click', () => {
+    const url = new URL(location.href);
+    for (const key of ['servicio', 'destino', 'entrega', 'volumen']) url.searchParams.delete(key);
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+    summary.textContent = '';
+    if (copyStatus) copyStatus.textContent = '';
+    if (routeDetails) routeDetails.open = false;
+    showStep(1);
+    syncQuoteFromLocation();
   });
   copyButton?.addEventListener('click', async () => {
     try {
@@ -318,7 +342,7 @@
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (isSubmitting) return;
+    if (isSubmitting || currentStep === confirmationStep) return;
     if (currentStep === 1) {
       goToContactStep();
       return;
@@ -357,12 +381,11 @@
     }
 
     trackQuoteConversion();
+    summary.textContent = payload.message;
+    if (copyStatus) copyStatus.textContent = '';
     form.reset();
     autofilledFields = new WeakMap();
-    showStep(1, false);
-    syncQuoteFromLocation();
-    setNote('success', 'Recibimos su solicitud. Nuestro equipo comercial le responderá por correo electrónico.');
-    formNote.tabIndex = -1;
-    formNote.focus();
+    setNote();
+    showStep(confirmationStep);
   });
 })();

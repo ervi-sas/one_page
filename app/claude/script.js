@@ -41,6 +41,8 @@
   const messageField = document.getElementById('message');
   const productLink = document.getElementById('productLink');
   const destinationField = document.getElementById('destination');
+  const deliveryGroup = document.getElementById('deliveryField');
+  const deliveryField = document.getElementById('delivery');
   const formNote = document.getElementById('formNote');
   const summary = document.getElementById('quoteSummary');
   const messageHint = document.getElementById('messageHint');
@@ -68,11 +70,17 @@
       hint: 'Describa el producto o la operación y cómo podemos ayudarle.'
     }]
   ]);
+  const deliveryTypes = new Map([
+    ['bodega', 'Bodega'],
+    ['punto-venta', 'Punto de venta'],
+    ['destinatario', 'Destinatario final']
+  ]);
   const defaultService = service.value;
   const defaultHint = messageHint.textContent;
   let currentStep = 1;
   let isSubmitting = false;
   let autofilledDestination;
+  let autofilledDelivery;
 
   // Validate the active step so the browser never tries to focus a hidden field.
   form.noValidate = true;
@@ -95,10 +103,23 @@
     return {
       serviceLabel: services.get(service.value)?.label,
       destination: String(data.get('destination') ?? '').trim(),
+      delivery: deliveryTypes.get(deliveryField?.disabled ? '' : deliveryField?.value),
       quantity: String(data.get('quantity') ?? '').trim(),
       productLink: String(data.get('productLink') ?? '').trim(),
       message: String(data.get('message') ?? '').trim()
     };
+  }
+
+  function formatRequestDetails(details) {
+    const { serviceLabel, destination, delivery, quantity, productLink, message } = details;
+    return [
+      serviceLabel && `Servicio solicitado: ${serviceLabel}`,
+      destination && `Destino: ${destination}`,
+      delivery && `Punto de entrega: ${delivery}`,
+      quantity && `Cantidad o volumen: ${quantity}`,
+      productLink && `Enlace del producto: ${productLink}`,
+      message
+    ].filter(Boolean).join('\n');
   }
 
   function validateStep(step) {
@@ -148,21 +169,36 @@
     return true;
   }
 
+  function syncRequestedDelivery(selection, requested = '') {
+    if (!deliveryField || !deliveryGroup) return false;
+    const applicable = selection === 'embarque' || selection === 'logistica';
+    deliveryGroup.hidden = !applicable;
+    deliveryField.disabled = !applicable;
+    const value = applicable && deliveryTypes.has(requested) ? requested : '';
+    const current = deliveryField.value;
+    const wasAutofilled = current === autofilledDelivery;
+    if (!wasAutofilled) autofilledDelivery = undefined;
+    if (current === value || (current && !wasAutofilled)) return false;
+    deliveryField.value = value;
+    autofilledDelivery = value || undefined;
+    return true;
+  }
+
   function syncQuoteFromLocation() {
     if (isSubmitting) return;
     const params = new URLSearchParams(location.search);
     const requested = params.get('servicio');
     const selection = services.has(requested) ? requested : defaultService;
     const destinationChanged = syncRequestedDestination(selection === 'logistica' ? readRequestedDestination(params) : '');
-    if (currentStep === 2 && (selection !== service.value || destinationChanged)) showStep(1, false);
+    const deliveryChanged = syncRequestedDelivery(selection, params.get('entrega'));
+    if (currentStep === 2 && (selection !== service.value || destinationChanged || deliveryChanged)) showStep(1, false);
     service.value = selection;
     updateGuidance();
   }
 
   function goToContactStep() {
     if (!validateDetails()) return;
-    const { serviceLabel, destination, quantity } = readDetails();
-    summary.textContent = [serviceLabel, destination, quantity && `Cantidad ${quantity}`].filter(Boolean).join(' · ');
+    summary.textContent = formatRequestDetails(readDetails());
     setNote();
     showStep(2);
   }
@@ -173,6 +209,7 @@
   window.addEventListener('popstate', syncQuoteFromLocation);
   form.addEventListener('input', ({ target }) => {
     if (target === destinationField) autofilledDestination = undefined;
+    if (target === deliveryField) autofilledDelivery = undefined;
     if (target === messageField || target === productLink) {
       setDetailValidity();
     } else if (target.validity?.customError) {
@@ -181,6 +218,7 @@
   });
   service.addEventListener('change', () => {
     if (service.value !== 'logistica') syncRequestedDestination('');
+    syncRequestedDelivery(service.value);
     updateGuidance();
   });
   nextButton.addEventListener('click', goToContactStep);
@@ -213,6 +251,12 @@
         : '';
       if (destination) url.searchParams.set('destino', destination);
       else url.searchParams.delete('destino');
+      const delivery = new URL(link.href ?? '', location.href).searchParams.get('entrega');
+      if ((requested === 'logistica' || requested === 'embarque') && deliveryTypes.has(delivery)) {
+        url.searchParams.set('entrega', delivery);
+      } else {
+        url.searchParams.delete('entrega');
+      }
       url.hash = 'contacto';
       if (url.href !== location.href) history.pushState(null, '', url);
       setNote();
@@ -241,18 +285,11 @@
     if (!validateStep(contactStep)) return;
 
     const data = new FormData(form);
-    const { serviceLabel, destination, quantity, productLink, message } = readDetails();
     const payload = {
       name: String(data.get('name') ?? '').trim(),
       email: String(data.get('email') ?? '').trim(),
       company: String(data.get('company') ?? '').trim(),
-      message: [
-        serviceLabel && `Servicio solicitado: ${serviceLabel}`,
-        destination && `Destino: ${destination}`,
-        quantity && `Cantidad o volumen: ${quantity}`,
-        productLink && `Enlace del producto: ${productLink}`,
-        message
-      ].filter(Boolean).join('\n')
+      message: formatRequestDetails(readDetails())
     };
 
     isSubmitting = true;
@@ -281,6 +318,7 @@
     trackQuoteConversion();
     form.reset();
     autofilledDestination = undefined;
+    autofilledDelivery = undefined;
     showStep(1, false);
     syncQuoteFromLocation();
     setNote('success', 'Recibimos su solicitud. Nuestro equipo comercial le responderá por correo electrónico.');

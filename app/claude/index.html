@@ -42,7 +42,7 @@
         <img src="img/ervi-morado.png" alt="" width="844" height="292">
       </a>
       <nav class="desktop-nav" aria-label="Navegación principal">
-        <a href="#servicios">Importaciones</a>
+        <a href="importaciones/index.html">Importaciones</a>
         <a href="logistica/index.html">Logística en Colombia</a>
         <a href="#objetivo">Almagrario</a>
       </nav>
@@ -50,7 +50,7 @@
       <button class="menu-button" id="burger" type="button" aria-controls="navMobile" aria-expanded="false">Menú</button>
     </div>
     <nav class="container mobile-nav" id="navMobile" aria-label="Navegación móvil" hidden>
-      <a href="#servicios">Importaciones</a>
+      <a href="importaciones/index.html">Importaciones</a>
       <a href="logistica/index.html">Logística en Colombia</a>
       <a href="#objetivo">Almagrario</a>
       <a href="#contacto">Cotizar</a>
@@ -88,7 +88,7 @@
 
     <nav class="partner-band" aria-label="Etapas de una importación">
       <div class="container partner-grid">
-        <a href="#servicios"><strong>Compra y verificación</strong><span>Fabricantes, muestras y revisión en China</span></a>
+        <a href="importaciones/index.html#proveedores"><strong>Compra y verificación</strong><span>Fabricantes, muestras y revisión en China</span></a>
         <a href="?servicio=embarque#contacto" data-service="embarque"><strong>Embarque y aduana</strong><span>Transporte, nacionalización y entrega</span></a>
         <a href="#objetivo"><strong>Entrega en Colombia</strong><span>Almacenamiento y cobertura de última milla</span></a>
       </div>
@@ -138,12 +138,12 @@
           <article>
             <h3>Verificación en origen</h3>
             <p>Coordinamos la auditoría de fábrica, la validación de muestras o la inspección de la mercancía antes de embarcarla.</p>
-            <a class="text-link" href="#diferencia">Ver qué revisamos en China</a>
+            <a class="text-link" href="importaciones/index.html#inspeccion">Ver qué revisamos en China</a>
           </article>
           <article>
             <h3>Transporte internacional</h3>
             <p>Coordinamos la recogida y el flete aéreo o marítimo. Evaluamos la consolidación cuando tiene sentido para su volumen y su ruta.</p>
-            <a class="text-link" href="?servicio=embarque#contacto" data-service="embarque">Consultar el transporte de mi carga</a>
+            <a class="text-link" href="importaciones/index.html#embarque">Ver cómo definimos la ruta</a>
           </article>
           <article>
             <h3>Aduana y nacionalización</h3>
@@ -274,10 +274,11 @@
       <div class="quote-intro">
         <p class="eyebrow">Contacto comercial</p>
         <h2 id="contact-title">Cuéntenos qué necesita cotizar</h2>
-        <p>Puede empezar con una descripción o un enlace al producto. Si ya conoce el volumen, el origen o el destino, agréguelos para facilitar la revisión comercial.</p>
+        <p>Empiece con una descripción o un enlace al producto. Si conoce el volumen, el origen o el destino, agréguelos. ERVI revisará su alcance y le escribirá si hace falta confirmar algún dato.</p>
         <details class="quote-includes">
           <summary>Qué incluye una propuesta</summary>
           <p>El alcance solicitado, los costos por etapa, la vigencia y los pendientes. Si requiere recepción o última milla, indicamos la sede, las ciudades de entrega y los servicios confirmados para su importación.</p>
+          <a class="text-link" href="importaciones/index.html#ejemplo-propuesta">Ver ejemplo de propuesta</a>
         </details>
         <address>
           <a href="mailto:comercial@ervi.com.co">comercial@ervi.com.co</a>
@@ -313,6 +314,15 @@
               <input id="quantity" name="quantity" maxlength="140" placeholder="Ej. 500 unidades">
             </div>
           </div>
+          <div class="form-field" id="deliveryField" hidden>
+            <label for="delivery">¿Dónde necesita recibir la carga? <span>Opcional</span></label>
+            <select id="delivery" name="delivery" disabled>
+              <option value="">Aún por definir</option>
+              <option value="bodega">En una bodega</option>
+              <option value="punto-venta">En un punto de venta</option>
+              <option value="destinatario">Con el destinatario final</option>
+            </select>
+          </div>
           <div class="form-field">
             <label for="productLink">Enlace al producto</label>
             <input id="productLink" name="productLink" type="url" inputmode="url" maxlength="500" placeholder="https://" aria-describedby="messageHint">
@@ -320,7 +330,7 @@
           <button class="button button--primary" type="button" data-quote-next>Continuar</button>
         </div>
         <div data-quote-step="2" hidden>
-          <h3 id="quoteStep2Title" tabindex="-1">Su contacto</h3>
+          <h3 id="quoteStep2Title" tabindex="-1">Revise su solicitud</h3>
           <p class="quote-summary" id="quoteSummary"></p>
           <div class="form-field">
             <label for="name">Nombre completo</label>
@@ -336,7 +346,7 @@
           </div>
           <p class="form-privacy">Consulte la <a href="https://tienda.ervi.com.co/policies/privacy-policy">política de privacidad</a> antes de enviar.</p>
           <div class="actions">
-            <button class="button button--secondary" type="button" data-quote-back>Volver</button>
+            <button class="button button--secondary" type="button" data-quote-back>Editar operación</button>
             <button class="button button--primary" type="submit">Enviar solicitud a ERVI</button>
           </div>
         </div>
@@ -355,7 +365,7 @@
         <p>Importaciones desde China y entrega de última milla en Colombia.</p>
       </div>
       <nav aria-label="Información y contacto">
-        <a href="#servicios">Importaciones</a>
+        <a href="importaciones/index.html">Importaciones</a>
         <a href="logistica/index.html">Logística en Colombia</a>
         <a href="#objetivo">Almagrario</a>
         <a href="#contacto">Contacto</a>

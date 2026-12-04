@@ -37,133 +37,130 @@
     </nav>
   </header>
 
-  <main id="contenido" tabindex="-1">
+  <main class="import-guide" id="contenido" tabindex="-1">
     <section class="import-hero" aria-labelledby="import-title">
       <div class="container import-hero__grid">
-        <div>
+        <div class="import-hero__copy">
           <p class="eyebrow">Importaciones B2B · China a Colombia</p>
-          <h1 id="import-title">Sepa qué se revisa en cada etapa de su importación</h1>
-          <p>ERVI coordina fabricantes, inspección, embarque, nacionalización y entrega. Definimos el alcance desde el estado de su compra y el destino que necesita.</p>
-          <a class="button button--primary" href="../index.html#contacto">Contar mi operación a ERVI</a>
+          <h1 id="import-title">Del fabricante <span>a su destino</span></h1>
+          <p>ERVI coordina la búsqueda de fabricantes, la inspección, el transporte, la nacionalización y la entrega final. Empiece por el servicio que necesita hoy.</p>
+          <div class="import-actions">
+            <a class="button button--primary" href="../index.html#contacto">Cotizar mi importación</a>
+            <a class="text-link" href="#ejemplo-propuesta">Ver ejemplo de propuesta</a>
+          </div>
         </div>
-        <nav class="import-rail" aria-label="Etapas de la importación">
-          <a href="#proveedores"><strong>Quiero encontrar un fabricante</strong><span>Ficha y comparación sobre la misma base.</span></a>
-          <a href="#inspeccion"><strong>Ya tengo proveedor</strong><span>Revisión de fábrica, muestra o lote.</span></a>
-          <a href="#embarque"><strong>Mi carga está lista</strong><span>Ruta, documentos y punto de entrega.</span></a>
-          <a href="../logistica/index.html#ultima-milla"><strong>Mi importación ya llegó</strong><span>Recepción en Colombia y entrega final.</span></a>
+        <nav class="import-rail" aria-labelledby="import-rail-title">
+          <h2 id="import-rail-title">¿En qué etapa está?</h2>
+          <a href="#proveedores"><strong>Busco fabricante</strong><span>Compare ofertas con la misma ficha.</span></a>
+          <a href="#inspeccion"><strong>Ya tengo proveedor</strong><span>Revise la fábrica, la muestra o el lote.</span></a>
+          <a href="#embarque"><strong>Quiero embarcar</strong><span>Defina la ruta, los documentos y el destino.</span></a>
+          <a href="../logistica/index.html#ultima-milla"><strong>Mi carga está en Colombia</strong><span>Consulte la recepción y la cobertura de última milla.</span></a>
         </nav>
       </div>
     </section>
 
-    <section class="section container import-section" id="proveedores" aria-labelledby="supplier-title">
-      <div class="section-heading">
-        <h2 id="supplier-title">Comparar fabricantes con la misma especificación</h2>
-        <p>Partimos de su ficha, cantidad y condiciones de compra. Cada alternativa deja claro qué se confirmó con el proveedor y qué sigue pendiente.</p>
+    <section class="section container import-detail-grid" id="proveedores" aria-labelledby="supplier-title">
+      <div class="import-section__copy">
+        <p class="eyebrow">Compra en China</p>
+        <h2 id="supplier-title">Compare fabricantes con la misma ficha</h2>
+        <p>Envíenos el enlace o la ficha de su producto, las cantidades y las características indispensables. Así podemos comparar ofertas sobre la misma base y ver qué debe confirmar cada fábrica.</p>
+        <a class="button button--secondary" href="../index.html?servicio=busqueda#contacto">Buscar fabricante</a>
       </div>
-      <figure class="document-sample">
-        <figcaption class="sample-heading">
-          <div>
-            <p class="eyebrow">Ejemplo ilustrativo</p>
-            <h3>Comparación inicial para 500 cubrepallets</h3>
-          </div>
-          <p>Base común de comparación. Mismas medidas, material, empaque y punto de recogida en origen.</p>
+      <figure class="import-document" aria-labelledby="supplier-sample-title">
+        <figcaption class="import-document__heading">
+          <p class="eyebrow">Ejemplo ilustrativo · 500 cubrepallets</p>
+          <h3 id="supplier-sample-title">Comparación de dos fabricantes</h3>
+          <p>Mismo material, altura de 120 ± 2 cm y empaque de 10 unidades.</p>
         </figcaption>
-        <table class="comparison-table">
+        <table class="import-comparison" aria-labelledby="supplier-sample-title">
           <thead><tr><th scope="col">Criterio</th><th scope="col">Fabricante A</th><th scope="col">Fabricante B</th></tr></thead>
           <tbody>
             <tr><th scope="row">Cantidad mínima</th><td>500 unidades</td><td>300 unidades</td></tr>
-            <tr><th scope="row">Plazo estimado de muestra</th><td>7 días hábiles</td><td>5 días hábiles</td></tr>
-            <tr><th scope="row">Evidencia disponible</th><td>Ficha técnica</td><td>Ficha y fotos del cierre</td></tr>
-            <tr><th scope="row">Pendiente con el proveedor</th><td>Medidas finales y costura</td><td>Capacidad y fecha de producción</td></tr>
+            <tr><th scope="row">Evidencia</th><td>Ficha técnica</td><td>Ficha y fotos del cierre</td></tr>
+            <tr><th scope="row">Por confirmar</th><td>Tolerancia y costura</td><td>Capacidad y fecha de producción</td></tr>
           </tbody>
         </table>
+        <p class="import-document__decision"><strong>Siguiente decisión.</strong> Pedir precio para 500 unidades en ambos casos y sumar empaque y recogida según lo que incluya cada oferta.</p>
       </figure>
-      <a class="button button--secondary" href="../index.html?servicio=busqueda#contacto">Consultar búsqueda de fabricantes</a>
     </section>
 
     <section class="section import-band" id="inspeccion" aria-labelledby="inspection-title">
       <div class="container import-detail-grid">
-        <div>
-          <p class="eyebrow">Control en origen</p>
-          <h2 id="inspection-title">Decidir con evidencia antes del embarque</h2>
-          <p>La revisión puede hacerse sobre la fábrica, la muestra o el lote terminado. Acordamos qué se verifica y registramos el resultado y las comprobaciones pendientes.</p>
-          <div class="chapter-list">
-            <details><summary>Verificación de fábrica</summary><p>Identificación del proveedor, documentación revisada y capacidad reportada para su pedido.</p></details>
-            <details><summary>Validación de muestra</summary><p>Ficha acordada para comparar medidas, materiales, acabado y empaque.</p></details>
-            <details><summary>Inspección de lote</summary><p>Control documentado de lo observado y, si falta evidencia, de la decisión que sigue abierta.</p></details>
+        <div class="import-section__copy">
+          <p class="eyebrow">Inspección en origen</p>
+          <h2 id="inspection-title">Revise antes de embarcar</h2>
+          <p>La revisión adecuada depende de lo que ya tenga. Acordamos los criterios y dejamos registro de lo observado y lo pendiente.</p>
+          <div class="import-accordion">
+            <details><summary>Verificación de fábrica</summary><p>Para evaluar a un proveedor. Identificamos qué documentación se revisó y qué capacidad reporta para su pedido.</p></details>
+            <details><summary>Validación de muestra</summary><p>Para acordar cómo debe quedar el producto. Compare medidas, materiales, acabado y empaque con la ficha.</p></details>
+            <details><summary>Inspección de lote</summary><p>Para revisar mercancía producida. Definimos las comprobaciones y cómo se documentará lo observado en las unidades revisadas.</p></details>
           </div>
+          <a class="button button--secondary" href="../index.html?servicio=inspeccion#contacto">Solicitar revisión en origen</a>
         </div>
-        <figure class="document-sample inspection-sample">
-          <figcaption class="sample-heading">
-            <div>
-              <p class="eyebrow">Ejemplo ilustrativo</p>
-              <h3>Ficha de revisión de lote</h3>
-            </div>
+        <figure class="import-document">
+          <figcaption class="import-document__heading">
+            <p class="eyebrow">Ejemplo ilustrativo · 500 cubrepallets</p>
+            <h3>Registro de revisión del lote</h3>
           </figcaption>
-          <dl>
-            <div><dt>Altura acordada</dt><dd>120 ± 2 cm</dd></div>
-            <div><dt>Altura observada</dt><dd>116 cm</dd></div>
-            <div><dt>Empaque</dt><dd>La etiqueta observada coincide con la referencia.</dd></div>
-            <div><dt>Prueba de cierre</dt><dd>Sin realizar. Falta una muestra apta para la comprobación acordada.</dd></div>
+          <dl class="import-document__rows">
+            <div><dt>Altura</dt><dd><strong class="import-status import-status--exception">Fuera de tolerancia</strong><span>116 cm en una unidad revisada. El rango acordado era de 118 a 122 cm.</span></dd></div>
+            <div><dt>Etiqueta</dt><dd><strong class="import-status import-status--checked">Coincide</strong><span>La etiqueta observada corresponde a la referencia de la ficha.</span></dd></div>
+            <div><dt>Prueba del cierre</dt><dd><strong class="import-status import-status--pending">Pendiente</strong><span>Falta una unidad apta para la prueba acordada.</span></dd></div>
           </dl>
-          <p class="sample-decision"><strong>Próximo paso.</strong> Confirmar con el proveedor una corrección o una nueva inspección antes de autorizar el despacho.</p>
-          <a class="text-link" href="../index.html?servicio=inspeccion#contacto">Consultar una verificación</a>
+          <p class="import-document__decision"><strong>Siguiente decisión.</strong> Acordar la corrección y qué debe volver a revisarse antes de autorizar el despacho.</p>
         </figure>
       </div>
     </section>
 
-    <section class="section container import-section" id="embarque" aria-labelledby="freight-title">
-      <div class="section-heading">
-        <h2 id="freight-title">Definir la ruta desde el origen hasta la entrega</h2>
-        <p>La cotización puede empezar con datos aproximados. Confirmamos la ruta, quién recibe la carga y los documentos que aplican a su operación.</p>
+    <section class="section container import-freight" id="embarque" aria-labelledby="freight-title">
+      <div class="import-detail-grid">
+        <div class="import-section__copy">
+          <p class="eyebrow">Embarque y nacionalización</p>
+          <h2 id="freight-title">Defina la ruta y el punto de entrega</h2>
+          <p>Comparta la ciudad de recogida en China, la fecha en que estará lista la mercancía y el destino en Colombia. Si los conoce, incluya número de bultos, medidas exteriores y peso bruto.</p>
+          <p>Para preparar la nacionalización, confirme con la agencia de aduanas la descripción del producto, los documentos y los permisos aplicables. Puede empezar por la <a class="text-link" href="https://www.mincit.gov.co/mincomercioexterior/como-importar-a-colombia">guía del Ministerio de Comercio</a>.</p>
+          <a class="button button--secondary" href="../index.html?servicio=embarque#contacto">Cotizar mi embarque</a>
+        </div>
+        <figure class="import-document import-route">
+          <figcaption class="import-document__heading">
+            <p class="eyebrow">Ejemplo ilustrativo · 500 cubrepallets</p>
+            <h3>De Ningbo a una bodega en Funza</h3>
+            <p>50 cajas de 60 × 40 × 40 cm suman 4,8 m³. Falta confirmar el peso bruto para cotizar.</p>
+          </figcaption>
+          <ol class="import-route__stops">
+            <li><strong>Ningbo</strong><span>Recogida. Dirección y fecha de carga lista por confirmar.</span></li>
+            <li><strong>Cartagena</strong><span>Arribo estimado y levante aduanero se confirman por separado.</span></li>
+            <li><strong>Funza</strong><span>Entrega. Acordar quién recibe la carga y en qué horario puede descargarla.</span></li>
+          </ol>
+        </figure>
       </div>
-      <div class="import-questions">
-        <article>
-          <h3>Origen y tipo de carga</h3>
-          <p>Ciudad de recogida, fecha de disponibilidad, peso y medidas si los conoce. Evaluamos transporte aéreo o marítimo y consolidación según el caso.</p>
-        </article>
-        <article>
-          <h3>Alcance del despacho</h3>
-          <p>Revisamos la información del producto, la factura, el empaque y el documento de transporte con quienes intervienen en el despacho. Los requisitos se confirman por operación.</p>
-        </article>
-        <article>
-          <h3>Destino y recepción</h3>
-          <p>Definimos el lugar de entrega, quién recibe y si se necesita bodega temporal o distribución de última milla en Colombia.</p>
-        </article>
-      </div>
-      <div class="freight-milestones">
-        <h3>Hitos que debe distinguir la propuesta</h3>
-        <dl>
-          <div><dt>Arribo estimado</dt><dd>La llegada puede cambiar. Se indica cuándo y con quién se confirmó.</dd></div>
-          <div><dt>Liberación</dt><dd>Estado documental y aduanero que confirma el operador correspondiente.</dd></div>
-          <div><dt>Retiro y entrega</dt><dd>Ventana de retiro, punto de entrega y responsable de recepción por confirmar.</dd></div>
-        </dl>
-      </div>
-      <a class="button button--secondary" href="../index.html?servicio=embarque#contacto">Solicitar propuesta de embarque</a>
+      <dl class="import-freight__modes" aria-label="Modalidades de transporte para comparar">
+        <div><dt>Marítimo consolidado (LCL)</dt><dd>Compare el flete por peso o volumen, la consolidación y el manejo en destino.</dd></div>
+        <div><dt>Contenedor exclusivo (FCL)</dt><dd>Compare el costo total del contenedor, el retiro, la descarga y la devolución.</dd></div>
+        <div><dt>Aéreo</dt><dd>Si la fecha es prioritaria, compare el peso cobrable y el tránsito hasta el destino final.</dd></div>
+      </dl>
     </section>
 
-    <section class="section import-band" id="ejemplo-propuesta" aria-labelledby="proposal-title">
+    <section class="section import-proposal" id="ejemplo-propuesta" aria-labelledby="proposal-title">
       <div class="container import-detail-grid">
-        <div>
-          <p class="eyebrow">Antes de contratar</p>
-          <h2 id="proposal-title">Qué incluye una propuesta de importación</h2>
-          <p>Revisamos su solicitud y confirmamos los datos pendientes antes de cotizar. La propuesta permite revisar los servicios y los costos por etapa, y decidir hasta dónde quiere que llegue ERVI.</p>
-          <a class="button button--primary" href="../index.html#contacto">Empezar mi cotización</a>
+        <div class="import-section__copy">
+          <p class="eyebrow">Propuesta de importación</p>
+          <h2 id="proposal-title">Sepa qué queda incluido</h2>
+          <p>Revise qué servicios se cotizan, qué costos siguen pendientes y quién se encarga de cada parte. Si solicita <a class="text-link" href="../logistica/index.html#ultima-milla">entrega de última milla</a>, confirme la cobertura y el punto de recepción.</p>
+          <a class="button button--light" href="../index.html#contacto">Empezar mi cotización</a>
         </div>
-        <figure class="document-sample inspection-sample">
-          <figcaption class="sample-heading">
-            <div>
-              <p class="eyebrow">Estructura ilustrativa</p>
-              <h3>Propuesta por etapas</h3>
-            </div>
+        <figure class="import-document">
+          <figcaption class="import-document__heading">
+            <p class="eyebrow">Ejemplo ilustrativo · 500 cubrepallets</p>
+            <h3>Qué verificar en cada partida</h3>
           </figcaption>
-          <dl>
-            <div><dt>Compra y origen</dt><dd>Producto, cantidad y servicios acordados en China.</dd></div>
-            <div><dt>Transporte</dt><dd>Ruta, modo, fecha estimada y condiciones de recogida.</dd></div>
-            <div><dt>Destino en Colombia</dt><dd>Despacho, estimaciones y gastos pendientes de confirmar.</dd></div>
-            <div><dt>Entrega</dt><dd>Ciudad, destinatario y servicio de última milla cuando aplique.</dd></div>
+          <dl class="import-document__rows">
+            <div><dt>Compra en China</dt><dd>Precio para 500 unidades, empaque e inspección acordada.</dd></div>
+            <div><dt>Transporte</dt><dd>Dirección de recogida, ruta, modalidad y peso bruto pendiente.</dd></div>
+            <div><dt>Nacionalización</dt><dd>Costos de agencia, tributos estimados y requisitos por confirmar.</dd></div>
+            <div><dt>Entrega final</dt><dd>Bodega en Funza, responsable de recibir y horario de descarga.</dd></div>
           </dl>
-          <p class="sample-decision"><strong>Al revisar.</strong> Confirme moneda, vigencia, responsabilidades y partidas sujetas a cambios.</p>
+          <p class="import-document__decision"><strong>Antes de aprobar.</strong> Revise moneda, vigencia, servicios incluidos y costos sujetos a cambios.</p>
         </figure>
       </div>
     </section>

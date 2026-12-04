@@ -51,7 +51,7 @@
   const services = new Map([
     ['busqueda', {
       label: 'Búsqueda de fabricante',
-      hint: 'Describa el producto, su uso y cualquier especificación que ya conozca.'
+      hint: 'Describa el producto, su uso y las especificaciones que conozca. Puede incluir una referencia o un enlace.'
     }],
     ['inspeccion', {
       label: 'Verificación de proveedor, muestra o lote',
@@ -59,11 +59,11 @@
     }],
     ['embarque', {
       label: 'Embarque y nacionalización',
-      hint: 'Indique el origen, el tipo de carga y si conoce el peso o la fecha de recogida.'
+      hint: 'Indique la ciudad de recogida, el tipo de carga y, si los conoce, el peso, el volumen y la fecha en que estará lista.'
     }],
     ['logistica', {
       label: 'Logística de importaciones y última milla',
-      hint: 'Si su carga importada ya está en Colombia, indique dónde está, adónde debe llegar y si necesita almacenamiento, alistamiento o entrega de última milla.'
+      hint: 'Indique si la carga viene en tránsito o ya está nacionalizada, dónde está y adónde debe llegar. Mencione si requiere cita, apoyo de descarga o comprobante de entrega.'
     }],
     ['other', {
       label: 'Otra consulta',

@@ -1,59 +1,58 @@
-# Nombre del workflow que aparecerá en la pestaña "Actions"
 name: Deploy Ervi One Page on GitHub Pages
-# Eventos que disparan el workflow
+
 on:
-  # Ejecutar cada vez que se haga push
   push:
-    # Solo cuando el push sea sobre la rama master
-    branches: 
-      - "master"
-  pull_request:
-    branches: 
-      - "master"
-# Permisos que GitHub otorgará temporalmente al workflow
+    branches: [master]
+
 permissions:
+  actions: read
   contents: read
   pages: write
-  # Permitir autenticarse mediante OpenID (necesario para deploy-pages)
   id-token: write
-# Evita que existan dos despliegues simultáneos
+
 concurrency:
-  # Nombre del grupo de concurrencia
   group: pages
-  # Si hay un despliegue ejecutándose y llega otro,
-  # se cancela el anterior y continúa el más reciente.
   cancel-in-progress: true
 
-# Definición de los trabajos (jobs)
 jobs:
-  # Nombre interno del job
   despliegue:
-    # Define el entorno (Environment) donde quedará registrado el despliegue
     environment:
-      # Nombre del Environment
       name: github-pages
-      # La URL publicada será tomada automáticamente del paso deployment
       url: ${{ steps.deployment.outputs.page_url }}
-    # Sistema operativo de la máquina virtual
     runs-on: ubuntu-latest
-    # Pasos del workflow
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
-      # Descarga el contenido del repositorio a la máquina virtual
       - name: Checkout
         uses: actions/checkout@v6
 
-      # Configura el entorno para GitHub Pages
       - name: Configure Pages
         uses: actions/configure-pages@v6
 
-      # Empaqueta el contenido que será publicado
       - name: Upload artifact
+        id: upload
         uses: actions/upload-pages-artifact@v5
         with:
-          # Se publica únicamente esta carpeta
+          name: ${{ env.PAGES_ARTIFACT }}
           path: app/claude
 
-      # Envía el artifact al servicio GitHub Pages
+      - name: Wait for Pages artifact to be listed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          for _attempt in {1..20}; do
+            artifact_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$PAGES_ARTIFACT" --jq '.artifacts[0].id // empty') || artifact_id=''
+            if [[ -n "$artifact_id" && "$artifact_id" == "$EXPECTED_ARTIFACT_ID" ]]; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::Pages artifact $PAGES_ARTIFACT did not appear in the run artifact list."
+          exit 1
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}

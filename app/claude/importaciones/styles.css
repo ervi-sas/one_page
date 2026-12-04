@@ -5,6 +5,15 @@
 
 .import-guide .section { padding-block: clamp(2.6rem, 5vw, 5rem); }
 .import-guide h2 { font-size: clamp(1.9rem, 3.25vw, 3rem); line-height: 1.1; }
+.first-import-steps {
+  margin: 0;
+  padding-inline-start: 1.55rem;
+  border-top: 1px solid var(--line);
+}
+.first-import-steps li { padding: .8rem 0 .85rem .45rem; border-bottom: 1px solid var(--line); }
+.first-import-steps li::marker { color: var(--purple); font-weight: 700; }
+.first-import-steps h3 { font-size: 1.12rem; line-height: 1.25; }
+.first-import-steps p { margin-top: .3rem; color: var(--muted); }
 .import-hero {
   padding-block: clamp(2.4rem, 6vw, 6rem);
   background: var(--tint);

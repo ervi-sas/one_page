@@ -262,6 +262,12 @@
     return /^(?:0|[1-9]\d{0,5})(?:\.\d{1,6})?$/.test(volume) && Number(volume) > 0 ? volume : '';
   }
 
+  function readRequestedBoxes(params) {
+    const raw = params.get('cajas') ?? '';
+    const count = Number(raw);
+    return /^[1-9]\d{0,15}$/.test(raw) && Number.isSafeInteger(count) ? count : 0;
+  }
+
   function syncPrefill(field, value) {
     const current = field.value;
     const previous = autofilledFields.get(field);
@@ -293,7 +299,9 @@
     const deliveryChanged = syncRequestedDelivery(selection, params.get('entrega'));
     const volume = readRequestedVolume(params);
     const volumeChanged = volume ? syncPrefill(volumeField, volume) : false;
-    if (currentStep === confirmationStep || (currentStep === 2 && (selection !== service.value || destinationChanged || deliveryChanged || volumeChanged))) {
+    const boxes = readRequestedBoxes(params);
+    const quantityChanged = boxes ? syncPrefill(quantityField, boxes === 1 ? '1 caja' : `${boxes} cajas`) : false;
+    if (currentStep === confirmationStep || (currentStep === 2 && (selection !== service.value || destinationChanged || deliveryChanged || volumeChanged || quantityChanged))) {
       showStep(1, false);
     }
     service.value = selection;
@@ -318,13 +326,14 @@
   window.addEventListener('popstate', syncQuoteFromLocation);
   routeDetails?.addEventListener('invalid', () => { routeDetails.open = true; }, true);
   form.addEventListener('input', ({ target }) => {
-    if (target === volumeField || target === destinationField || target === deliveryField) {
+    if (target === volumeField || target === quantityField || target === destinationField || target === deliveryField) {
       autofilledFields.set(target, null);
     }
-    if (target === volumeField) {
+    if (target === volumeField || target === quantityField) {
       const url = new URL(location.href);
-      if (url.searchParams.has('volumen') && url.searchParams.get('volumen') !== volumeField.value) {
-        url.searchParams.delete('volumen');
+      const parameter = target === volumeField ? 'volumen' : 'cajas';
+      if (url.searchParams.has(parameter)) {
+        url.searchParams.delete(parameter);
         history.replaceState(history.state, '', url);
       }
     }
@@ -359,7 +368,7 @@
   });
   newButton.addEventListener('click', () => {
     const url = new URL(location.href);
-    for (const key of ['servicio', 'destino', 'entrega', 'volumen']) url.searchParams.delete(key);
+    for (const key of ['servicio', 'destino', 'entrega', 'volumen', 'cajas']) url.searchParams.delete(key);
     if (url.href !== location.href) history.replaceState(history.state, '', url);
     summary.textContent = '';
     if (copyStatus) copyStatus.textContent = '';
@@ -411,6 +420,8 @@
       else url.searchParams.delete('destino');
       const volume = isShipment(requested) ? readRequestedVolume(routeParams) : '';
       if (volume) url.searchParams.set('volumen', volume);
+      const boxes = isShipment(requested) ? readRequestedBoxes(routeParams) : 0;
+      if (boxes) url.searchParams.set('cajas', String(boxes));
       const delivery = routeParams.get('entrega');
       if ((requested === 'logistica' || isShipment(requested)) && deliveryTypes.has(delivery)) {
         url.searchParams.set('entrega', delivery);

@@ -22,9 +22,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=20261204-logo">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="../script.js?v=20261204"></script>
-  <script defer src="guia.js"></script>
+  <link rel="stylesheet" href="styles.css?v=20261204-carga">
+  <script defer src="../script.js?v=20261204-carga"></script>
+  <script defer src="guia.js?v=20261204-carga"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -89,6 +89,21 @@
         </ul>
       </div>
     </nav>
+
+    <section class="section import-band" id="primera-importacion" aria-labelledby="first-import-title">
+      <div class="container import-detail-grid">
+        <div class="import-section__copy">
+          <h2 id="first-import-title">Su primera importación</h2>
+          <p>Antes de pagar un anticipo o reservar el embarque, reúna estos datos para que ERVI pueda revisar la compra, la ruta y los costos que necesita cotizar.</p>
+          <a class="button button--primary" href="../index.html?servicio=asesoria#contacto">Solicitar asesoría</a>
+        </div>
+        <ol class="first-import-steps">
+          <li><div><h3>Defina el producto y la cantidad</h3><p>Comparta una ficha, una foto o un enlace. Diga para qué lo va a usar y qué características deben cumplirse.</p></div></li>
+          <li><div><h3>Compare lo que entrega cada proveedor</h3><p>Pida por escrito el precio, el empaque, el plazo y el lugar donde entrega la mercancía. Confirme cómo se verificará el pedido.</p></div></li>
+          <li><div><h3>Revise requisitos y costo hasta el destino</h3><p>Indique el municipio de entrega y qué gestiones quiere incluir. Según el producto, confirme los requisitos con su agencia de aduanas antes de ordenar.</p></div></li>
+        </ol>
+      </div>
+    </section>
 
     <section class="section container import-detail-grid" id="proveedores" aria-labelledby="supplier-title">
       <div class="import-section__copy">
@@ -229,12 +244,12 @@
             <p class="import-example-label">Caso ilustrativo de 500 cubrepallets</p>
           </figcaption>
           <dl class="import-document__rows">
-            <div><dt>Compra en China</dt><dd>Precio para 500 unidades, empaque e inspección acordada.</dd></div>
-            <div><dt>Transporte</dt><dd>Dirección de recogida, ruta, modalidad y peso bruto pendiente.</dd></div>
-            <div><dt>Nacionalización</dt><dd>Costos de agencia, tributos estimados y requisitos por confirmar.</dd></div>
-            <div><dt>Entrega final</dt><dd>Bodega en Funza, responsable de recibir y horario de descarga.</dd></div>
+            <div><dt>Compra en China</dt><dd>Compare 500 unidades con el mismo empaque. Confirme si el proveedor entrega en su fábrica o lleva la carga al punto acordado.</dd></div>
+            <div><dt>Transporte</dt><dd>La propuesta puede separar gastos en origen, flete y manejo en destino. En este ejemplo falta el peso bruto para cotizar.</dd></div>
+            <div><dt>Nacionalización</dt><dd>Revise si los honorarios de agencia y los tributos aparecen por separado, y cuáles valores siguen sujetos a confirmación.</dd></div>
+            <div><dt>Entrega final</dt><dd>Para la bodega en Funza, confirme el transportador, el horario de recibo y quién asume la descarga.</dd></div>
           </dl>
-          <p class="import-document__decision">Revise la moneda, la vigencia, los servicios incluidos y los costos sujetos a cambios.</p>
+          <p class="import-document__decision">Antes de aprobar, confirme moneda, vigencia, servicios incluidos, exclusiones y la persona responsable de cada tramo.</p>
         </figure>
       </div>
     </section>

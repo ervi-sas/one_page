@@ -1,7 +1,4 @@
-.import-guide {
-  --import-on-dark: #ddd8e6;
-  color: var(--ink);
-}
+.import-guide { color: var(--ink); }
 
 .import-guide .section { padding-block: clamp(2.6rem, 5vw, 5rem); }
 .import-guide h2 { font-size: clamp(1.9rem, 3.25vw, 3rem); line-height: 1.1; }
@@ -14,6 +11,17 @@
 .first-import-steps li::marker { color: var(--purple); font-weight: 700; }
 .first-import-steps h3 { font-size: 1.12rem; line-height: 1.25; }
 .first-import-steps p { margin-top: .3rem; color: var(--muted); }
+.import-sources { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.import-sources h3 { font-size: 1rem; letter-spacing: 0; }
+.import-sources ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1rem;
+  margin: .45rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.import-sources a { display: inline-block; padding-block: .2rem; font-size: .94rem; }
 .import-hero {
   padding-block: clamp(2.4rem, 6vw, 6rem);
   background: var(--tint);
@@ -41,17 +49,15 @@
 .import-guide .import-actions .text-link { align-self: center; padding-block: .65rem; }
 .import-case {
   --case-gutter: clamp(1.05rem, 3.4vw, 2.5rem);
-  --case-divider: #ffffff29;
   min-width: 0;
   align-self: center;
   padding: clamp(1.3rem, 3.45vw, 2.5rem) var(--case-gutter);
+  border: 1px solid var(--line);
+  border-block-start: 2px solid var(--purple);
   border-radius: .45rem;
-  background: var(--dark);
-  color: #fff;
+  background: var(--paper);
 }
 .import-example-label { margin-top: .35rem; color: var(--muted); font-size: .87rem; }
-.import-case .import-example-label { color: var(--import-on-dark); }
-.import-case :focus-visible, .import-proposal .import-section__copy :focus-visible { outline-color: var(--import-on-dark); }
 .import-case__route {
   display: flex;
   flex-wrap: wrap;
@@ -59,7 +65,7 @@
   margin: .75rem 0 0;
   padding: 0;
   list-style: none;
-  color: var(--import-on-dark);
+  color: var(--muted);
   font-size: .92rem;
 }
 .import-case__route li + li {
@@ -70,7 +76,7 @@
 .import-case__route li + li::before {
   content: '';
   width: .66rem;
-  border-top: 1px solid var(--import-on-dark);
+  border-top: 1px solid var(--muted);
 }
 .import-guide .import-case h2 { font-size: clamp(1.9rem, 3vw, 2.75rem); }
 .import-case__metrics {
@@ -78,13 +84,13 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-block: clamp(1.1rem, 2.9vw, 1.8rem) .75rem;
   padding-block: 1.05rem;
-  border-block: 1px solid var(--case-divider);
+  border-block: 1px solid var(--line);
 }
 .import-case__metrics > div { min-width: 0; padding-inline: clamp(.55rem, 1.25vw, 1.1rem); }
 .import-case__metrics > div:first-child { padding-inline-start: 0; }
 .import-case__metrics > div:last-child { padding-inline-end: 0; }
-.import-case__metrics > div + div { border-inline-start: 1px solid var(--case-divider); }
-.import-case__metrics dt { color: var(--import-on-dark); font-size: .82rem; font-weight: 700; }
+.import-case__metrics > div + div { border-inline-start: 1px solid var(--line); }
+.import-case__metrics dt { color: var(--muted); font-size: .87rem; font-weight: 700; }
 .import-case__metrics dd > a { display: grid; gap: .3rem; padding-block: .3rem; text-decoration: none; }
 .import-case__metrics dd > a strong {
   font-size: clamp(1.13rem, 2vw, 1.7rem);
@@ -92,9 +98,9 @@
   letter-spacing: -.035em;
   font-variant-numeric: tabular-nums;
 }
-.import-case__metrics dd > a span { color: var(--import-on-dark); font-size: .87rem; line-height: 1.35; text-decoration: underline; text-underline-offset: .17em; }
-.import-case__metrics dd > a:hover span, .import-case > .text-link:hover { color: #fff; }
-.import-case > .text-link { display: inline-block; padding-block: .45rem; color: var(--import-on-dark); }
+.import-case__metrics dd > a span { color: var(--purple); font-size: .87rem; line-height: 1.35; text-decoration: underline; text-underline-offset: .17em; }
+.import-case__metrics dd > a:hover span { color: var(--purple-dark); }
+.import-case > .text-link { display: inline-block; padding-block: .45rem; }
 
 .import-rail {
   padding-block: clamp(1.1rem, 2.6vw, 1.85rem);
@@ -135,6 +141,28 @@
 .import-brief > div { padding: .68rem 0; border-top: 1px solid var(--line); }
 .import-brief dt { font-weight: 700; }
 .import-brief dd { margin-top: .14rem; color: var(--muted); }
+.import-suppliers > .import-section__copy, .import-freight .import-section__copy { align-self: start; }
+.import-template { margin-top: 1.15rem; border-block: 1px solid var(--line); }
+.import-template summary { min-height: 2.75rem; color: var(--purple); }
+.import-template__body { padding-bottom: .95rem; }
+.import-template__body > label { display: block; margin-bottom: .35rem; font-weight: 700; }
+.import-template__body > textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 13rem;
+  padding: .65rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--tint);
+  color: var(--ink);
+  resize: vertical;
+}
+.import-template__body > .button { margin-top: .7rem; }
+.import-template__body > .import-template__status { margin-top: .55rem; padding-bottom: 0; }
+.import-template__status:empty { margin-top: 0; }
+.import-shipping-docs { margin-top: 0; }
+.import-inspection__types > div { padding-block: .82rem; }
 .import-band { background: var(--tint); border-block: 1px solid var(--line); }
 .import-document {
   --document-gutter: clamp(.85rem, 2.8vw, 1.75rem);
@@ -181,14 +209,6 @@
 .import-status--exception { color: #861b46; }
 .import-status--checked { color: #195639; }
 .import-status--pending { color: #673c04; }
-
-.import-accordion { margin-top: 1rem; }
-.import-accordion details { border-bottom: 1px solid var(--line); }
-.import-accordion details:first-child { border-top: 1px solid var(--line); }
-.import-accordion summary { min-height: 2.75rem; padding: .7rem .2rem; cursor: pointer; font-weight: 700; }
-.import-accordion summary::marker { color: var(--purple); }
-.import-accordion summary:hover { color: var(--purple); }
-.import-accordion details p { padding: .05rem .2rem .8rem; color: var(--muted); }
 
 .import-route__stops { margin: 0; padding-inline: var(--document-gutter); list-style: none; }
 .import-route__stops li {
@@ -312,13 +332,9 @@
   overflow-wrap: anywhere;
 }
 .import-volume__transfer { margin-top: .75rem; }
-.import-volume__transfer a { gap: .55rem; }
 .import-volume__transfer p { margin-top: .45rem; color: var(--muted); font-size: .88rem; }
 
-.import-proposal { background: var(--dark); color: #fff; }
-.import-guide .import-proposal .import-section__copy > p { color: var(--import-on-dark); }
-.import-proposal .text-link { color: var(--import-on-dark); }
-.import-proposal .text-link:hover { color: #fff; }
+.import-proposal { border-block: 1px solid var(--line); background: var(--tint); }
 
 @media (min-width: 761px) {
   .import-inspection .import-section__copy { grid-area: 1 / 2; }
@@ -343,7 +359,7 @@
     align-items: baseline;
     padding: .55rem 0;
   }
-  .import-case__metrics > div + div { border-inline-start: 0; border-top: 1px solid var(--case-divider); }
+  .import-case__metrics > div + div { border-inline-start: 0; border-top: 1px solid var(--line); }
   .import-rail a { gap: .24rem .35rem; padding: .68rem; }
   .import-rail strong { font-size: .93rem; }
   .import-rail span { font-size: .82rem; }

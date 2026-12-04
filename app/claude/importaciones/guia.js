@@ -1,4 +1,34 @@
 (() => {
+  const copy = document.getElementById('import-copy-template');
+  if (!copy) return;
+
+  const template = document.getElementById('import-supplier-template');
+  const status = document.getElementById('import-copy-status');
+  const disclosures = document.querySelectorAll('.import-template[id]');
+
+  function revealLinkedDisclosure() {
+    for (const disclosure of disclosures) {
+      if (location.hash === `#${disclosure.id}`) disclosure.open = true;
+    }
+  }
+
+  revealLinkedDisclosure();
+  window.addEventListener('hashchange', revealLinkedDisclosure);
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    status.textContent = '';
+    try {
+      await navigator.clipboard.writeText(template.value);
+      status.textContent = 'Plantilla copiada.';
+    } catch {
+      template.focus();
+      template.select();
+      status.textContent = 'Texto seleccionado. Puede copiarlo desde su dispositivo.';
+    }
+  });
+})();
+
+(() => {
   const form = document.getElementById('import-volume-form');
   if (!form) return;
 

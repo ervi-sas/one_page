@@ -21,25 +21,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261204-recorrido">
-  <script>
-    if (['ervienterprise.com.co', 'www.ervienterprise.com.co'].includes(location.hostname)) {
-      window._linkedin_partner_id = '10508316';
-      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
-      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
-
-      if (!window.lintrk) {
-        window.lintrk = (event, data) => window.lintrk.q.push([event, data]);
-        window.lintrk.q = [];
-      }
-
-      const insight = document.createElement('script');
-      insight.async = true;
-      insight.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
-      document.head.append(insight);
-    }
-  </script>
-  <script src="script.js?v=20261204-entrega" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261205-preferencias">
+  <script src="../linkedin-conversion.js?v=20261205-preferencias" defer></script>
+  <script src="script.js?v=20261205-preferencias" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -94,7 +78,7 @@
         <div class="coverage__help" id="coverageHelp" tabindex="-1">
           <div>
             <h2 class="coverage__help-title" id="coverageHelpTitle">Consulte su municipio de entrega</h2>
-            <p>Puede indicar cualquier municipio. En la cotización, ERVI confirma la ruta, quién realizará el transporte y si su carga requiere una sede de almacenamiento.</p>
+            <p>Empiece por el municipio. En el cotizador podrá describir su carga para que ERVI revise la ruta y le confirme la cobertura y el operador en la propuesta.</p>
           </div>
           <form class="coverage__quote" id="coverageQuote" action="../index.html#contacto" method="get" aria-labelledby="coverageHelpTitle">
             <input type="hidden" name="servicio" value="logistica">
@@ -135,42 +119,39 @@
         </div>
         <div class="last-mile__choices">
           <article>
-            <span class="choice-icon choice-icon--warehouse" aria-hidden="true"></span>
             <h3>A una bodega</h3>
-            <p>Indique dirección, horario y si la descarga será en muelle o a nivel de calle. Avise si se requiere cita de ingreso.</p>
-            <a class="button button--secondary" href="../index.html?servicio=logistica&amp;entrega=bodega#contacto">Cotizar entrega a bodega</a>
+            <p>Si la carga ingresa por muelle, indique qué equipo hay disponible para descargar.</p>
+            <a class="text-link" href="../index.html?servicio=logistica&amp;entrega=bodega#contacto">Cotizar entrega a bodega</a>
           </article>
           <article>
-            <span class="choice-icon choice-icon--store" aria-hidden="true"></span>
             <h3>A un punto de venta</h3>
-            <p>Indique la ubicación del local, cuándo puede recibir y si necesita repartir su importación entre varias sedes.</p>
-            <a class="button button--secondary" href="../index.html?servicio=logistica&amp;entrega=punto-venta#contacto">Cotizar entrega a punto de venta</a>
+            <p>Si reparte entre varios locales, indique qué referencias y cantidades recibe cada uno.</p>
+            <a class="text-link" href="../index.html?servicio=logistica&amp;entrega=punto-venta#contacto">Cotizar entrega a punto de venta</a>
           </article>
           <article>
-            <span class="choice-icon choice-icon--destination" aria-hidden="true"></span>
             <h3>Al destinatario final</h3>
-            <p>Precise la dirección, quién estará disponible para recibir y qué condiciones de acceso debe conocer el transportador.</p>
-            <a class="button button--secondary" href="../index.html?servicio=logistica&amp;entrega=destinatario#contacto">Cotizar entrega al destinatario</a>
+            <p>Si el lugar tiene portería o control de ingreso, indique dónde puede recibir el destinatario.</p>
+            <a class="text-link" href="../index.html?servicio=logistica&amp;entrega=destinatario#contacto">Cotizar entrega al destinatario</a>
           </article>
         </div>
         <section class="last-mile__details" id="preparar-entrega" aria-labelledby="preparar-entrega-titulo">
           <div class="last-mile__prep-intro">
-            <h3 id="preparar-entrega-titulo">Prepare el recibo de su carga</h3>
-            <p>Estos datos nos permiten revisar el vehículo, la ruta, la ventana de entrega y las condiciones de descarga antes de cotizar.</p>
+            <h3 id="preparar-entrega-titulo">Qué datos incluir al cotizar</h3>
+            <p>Comparta lo que ya tenga definido. Con esos datos revisamos el vehículo, la ruta y las condiciones de descarga.</p>
             <a class="text-link" href="#ejemplo-entrega">Ver un ejemplo de entrega</a>
           </div>
           <dl class="last-mile__checklist">
             <div>
-              <dt>Carga lista para despachar</dt>
-              <dd>Producto, estado de nacionalización, número de bultos o palés, peso y volumen aproximados.</dd>
+              <dt>Carga y punto de retiro</dt>
+              <dd>Producto, número de bultos o palés, peso y dimensiones aproximadas. Indique dónde está la carga, cuándo prevé que esté lista y si ya está nacionalizada.</dd>
             </div>
             <div>
-              <dt>Acceso y cita</dt>
-              <dd>Dirección de cada punto, horario, cita, disponibilidad de muelle y restricciones del vehículo.</dd>
+              <dt>Destino, acceso y descarga</dt>
+              <dd>Municipio y dirección de cada entrega, horario de recibo y si exigen cita. Indique si hay muelle o descarga a nivel de calle, límites para el vehículo y quién aporta personal o equipo para descargar.</dd>
             </div>
             <div>
-              <dt>Responsable de recibir</dt>
-              <dd>Quién confirma la entrega, qué constancia necesita y a quién se reportan faltantes o daños.</dd>
+              <dt>Recepción y constancia</dt>
+              <dd>Persona o área que recibirá, formato de constancia que necesita y contacto para reportar daños o faltantes.</dd>
             </div>
           </dl>
         </section>
@@ -347,13 +328,33 @@
       <div class="shell flow">
         <div class="section__heading">
           <p class="eyebrow">Plan de operación</p>
-          <h2 id="proceso-titulo">Qué se confirma en cada etapa</h2>
-          <p>Desde el primer contacto definimos la información necesaria para recibir, preparar y entregar su carga en Colombia.</p>
+          <h2 id="proceso-titulo">Qué confirmamos del retiro a la entrega</h2>
         </div>
         <ol class="steps" id="journeyTrack">
-          <li><div><h3>Retiro de la carga</h3><p>Se confirma dónde está la carga, cuándo queda disponible y quién está autorizado para retirarla. Si el punto de retiro exige cita, se acuerda antes de movilizar el vehículo.</p></div></li>
-          <li><div><h3>Recepción y preparación</h3><p>Si requiere bodega, se acuerdan la sede, el horario de ingreso y el registro de cantidades y estado. Para varias entregas, se definen las referencias y bultos de cada destino.</p></div></li>
-          <li><div><h3>Despacho y entrega</h3><p>La propuesta identifica al transportador. Se acuerdan el acceso, la descarga, quién recibe, qué constancia se entregará y por qué canal se informará una novedad.</p></div></li>
+          <li>
+            <div>
+              <h3>Disponibilidad de la carga</h3>
+              <p>Confirmamos dónde está la mercancía y cuándo estará lista para recoger. Si requiere almacenamiento, revisamos la disponibilidad de espacio y las condiciones de ingreso en la sede propuesta.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Autorización de retiro</h3>
+              <p>Revisamos el estado de nacionalización y, con quien tiene la custodia, confirmamos quién autoriza la salida y qué debe presentar el transportador para recoger la carga.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Cita y acceso</h3>
+              <p>Si se exige cita en el punto de retiro o de entrega, confirmamos la fecha, la franja horaria y las condiciones de acceso antes de enviar el vehículo.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Entrega y constancia</h3>
+              <p>Con el operador se acuerdan quién descarga, quién recibe y qué constancia se usará para registrar lo entregado y las diferencias que se detecten al recibir.</p>
+            </div>
+          </li>
         </ol>
       </div>
     </section>
@@ -377,7 +378,11 @@
           </div>
           <div>
             <dt>Al recibir</dt>
-            <dd><strong>Persona que recibe y transportador</strong><span>Registran cantidad y estado en la constancia acordada. Si hay una diferencia, comparten la referencia y el soporte por el canal definido.</span></dd>
+            <dd><strong>Persona que recibe y transportador</strong><span>Registran cantidad y estado en la constancia acordada.</span></dd>
+          </div>
+          <div>
+            <dt>Si la entrega es parcial</dt>
+            <dd><strong>18 cajas previstas, 16 recibidas y 2 pendientes</strong><span>Anotan las referencias y unidades afectadas al recibir. Comparten la constancia y los soportes disponibles por el canal acordado con el transportador.</span></dd>
           </div>
         </dl>
       </div>
@@ -409,7 +414,7 @@
           </details>
           <details>
             <summary>¿Qué comprobante recibiré al finalizar la entrega?</summary>
-            <p>La propuesta indica qué constancia puede emitir el transportador. Puede acordar que registre fecha, persona que recibió, cantidad entregada y observaciones de recibo.</p>
+            <p>La propuesta indica qué constancia puede emitir el transportador. Puede acordar que registre fecha, persona que recibió, cantidades previstas y entregadas, y observaciones por referencia si hay faltantes.</p>
           </details>
           <details>
             <summary>¿Qué hago si encuentro daños o faltantes al recibir?</summary>
@@ -448,17 +453,32 @@
             <label for="telefono">Teléfono <span>(opcional)</span></label>
             <input id="telefono" name="telefono" type="tel" autocomplete="tel">
           </fieldset>
-          <div class="form__consent">
-            <input id="consentimiento" name="consentimiento" value="aceptado" type="checkbox" required aria-describedby="privacidad">
-            <div>
-              <label for="consentimiento">Acepto el tratamiento de mis datos para responder esta solicitud.</label>
-              <a class="text-link" id="privacidad" href="https://tienda.ervi.com.co/policies/privacy-policy">Consultar la política de privacidad</a>
+          <div class="form__privacy" role="group" aria-labelledby="form-privacy-title">
+            <h3 id="form-privacy-title">Uso de sus datos</h3>
+            <div class="form__consent">
+              <input id="consentimiento" name="consentimiento" value="aceptado" type="checkbox" required aria-describedby="privacidad">
+              <div>
+                <label for="consentimiento">Autorizo a ERVI a tratar mis datos para atender esta solicitud <span>(obligatorio)</span></label>
+                <p id="privacidad"><a class="text-link" href="#privacidad-solicitudes">Consultar la privacidad de las solicitudes</a></p>
+              </div>
             </div>
           </div>
           <button class="button button--primary" type="submit" disabled>Enviar datos de contacto</button>
           <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
+      <section class="shell contact__privacy" id="privacidad-solicitudes" aria-labelledby="privacidad-solicitudes-titulo" tabindex="-1">
+        <h3 id="privacidad-solicitudes-titulo">Privacidad de las solicitudes</h3>
+        <p>ERVI usa los datos del formulario para responder su solicitud de logística. ERVI no vende estos datos. Puede consultarlos, actualizarlos, corregirlos, solicitar su eliminación o retirar la autorización escribiendo a <a class="text-link" href="mailto:comercial@ervi.com.co">comercial@ervi.com.co</a>.</p>
+        <details class="advertising-preferences" hidden>
+          <summary>Preferencias de medición</summary>
+          <p id="aviso-medicion">Puede permitir que LinkedIn use cookies y datos de navegación y del dispositivo para medir anuncios de ERVI. <a class="text-link" href="https://www.linkedin.com/help/linkedin/answer/a7157958">Cómo usa estos datos LinkedIn</a>.</p>
+          <div class="form__consent">
+            <input id="linkedinMeasurement" type="checkbox" aria-describedby="aviso-medicion">
+            <label for="linkedinMeasurement">Permitir medición con LinkedIn</label>
+          </div>
+        </details>
+      </section>
     </section>
   </main>
 
@@ -472,7 +492,8 @@
         <a href="#cobertura">Cobertura</a>
         <a href="#ultima-milla">Última milla</a>
         <a href="#contacto">Contacto</a>
-        <a href="https://tienda.ervi.com.co/policies/privacy-policy">Política de privacidad</a>
+        <a href="#privacidad-solicitudes">Privacidad de las solicitudes</a>
+        <a href="https://ervi.com.co/policies/privacy-policy">Privacidad de la tienda</a>
       </nav>
       <p>© <span id="year">2026</span> ERVI</p>
     </div>

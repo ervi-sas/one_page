@@ -48,6 +48,7 @@
   const confirmation = document.getElementById('quoteConfirmation');
   const service = document.getElementById('service');
   const inspectionDetails = document.getElementById('quoteInspectionDetails');
+  const inspectionTypeField = document.getElementById('inspectionType');
   const messageField = document.getElementById('message');
   const productLink = document.getElementById('productLink');
   const destinationField = document.getElementById('destination');
@@ -58,10 +59,12 @@
   const shipmentScope = document.getElementById('quoteShipmentScope');
   const routeDetails = document.getElementById('quoteRouteDetails');
   const readyDateField = document.getElementById('readyDate');
+  const tradeTermField = document.getElementById('tradeTerm');
   const cargoStateField = document.getElementById('cargoState');
   const deliveryGroup = document.getElementById('deliveryField');
   const deliveryField = document.getElementById('delivery');
   const formNote = document.getElementById('formNote');
+  const failureHelp = document.getElementById('quoteFailureHelp');
   const summary = document.getElementById('quoteSummary');
   const copyStatus = document.getElementById('quoteCopyStatus');
   const messageLabel = document.getElementById('quoteMessageLabel');
@@ -139,6 +142,7 @@
   function setNote(state = '', message = '') {
     formNote.dataset.state = state;
     formNote.textContent = message;
+    failureHelp.hidden = state !== 'error';
   }
 
   function showStep(number, focus = true) {
@@ -173,8 +177,10 @@
       quantity: String(data.get('quantity') ?? '').trim(),
       weight: data.get('weight'),
       volume: data.get('volume'),
+      transportMode: data.get('transportMode'),
       pickup: data.get('pickup'),
       customs: data.get('customs'),
+      tradeTerm: String(data.get('tradeTerm') ?? '').trim(),
       productLink: String(data.get('productLink') ?? '').trim(),
       message: String(data.get('message') ?? '').trim()
     };
@@ -182,15 +188,17 @@
 
   function getRequestRows(details) {
     const { serviceLabel, inspectionType, factoryCity, origin, destination, readyDate, cargoState, delivery, access,
-      deliveryDate, quantity, weight, volume, pickup, customs, productLink, message } = details;
+      deliveryDate, quantity, weight, volume, transportMode, pickup, customs, tradeTerm, productLink, message } = details;
     return [
       ['Servicio solicitado', serviceLabel],
       ['Tipo de revisión', inspectionType],
       ['Ciudad de la fábrica', factoryCity],
       ['Ciudad de recogida', origin],
       ['Destino', destination],
+      ['Preferencia de transporte', transportMode],
       ['Recogida en origen', pickup],
       ['Aduana', customs],
+      ['Condición de entrega acordada (Incoterm)', tradeTerm],
       ['Fecha estimada de disponibilidad', readyDate, describeDate(readyDate)],
       ['Estado de la carga', cargoState],
       ['Punto de entrega', delivery],
@@ -299,7 +307,7 @@
       group.hidden = !applicable;
       group.querySelectorAll('input, select').forEach((field) => { field.disabled = !applicable; });
     }
-    const hasRouteData = [destinationField, quantityField, weightField, volumeField, deliveryField]
+    const hasRouteData = [destinationField, quantityField, weightField, volumeField, deliveryField, tradeTermField]
       .some((field) => field && !field.disabled && field.value.trim());
     if (routeDetails && hasRouteData) {
       routeDetails.open = true;
@@ -344,6 +352,12 @@
     return syncPrefill(deliveryField, applicable && deliveryTypes.has(requested) ? requested : '');
   }
 
+  function syncRequestedInspection(selection, requested) {
+    const option = selection === 'inspeccion' && [...inspectionTypeField.options]
+      .find(item => item.dataset.inspection === requested);
+    return syncPrefill(inspectionTypeField, option?.value ?? '');
+  }
+
   function syncQuoteFromLocation() {
     if (isSubmitting) return;
     const params = new URLSearchParams(location.search);
@@ -351,11 +365,13 @@
     const selection = services.has(requested) ? requested : defaultService;
     const destinationChanged = syncPrefill(destinationField, selection === 'logistica' ? readRequestedDestination(params) : '');
     const deliveryChanged = syncRequestedDelivery(selection, params.get('entrega'));
+    const inspectionChanged = syncRequestedInspection(selection, params.get('revision-inspeccion'));
     const volume = readRequestedVolume(params);
     const volumeChanged = volume ? syncPrefill(volumeField, volume) : false;
     const boxes = readRequestedBoxes(params);
     const quantityChanged = boxes ? syncPrefill(quantityField, boxes === 1 ? '1 caja' : `${boxes} cajas`) : false;
-    if (currentStep === confirmationStep || (currentStep === 2 && (selection !== service.value || destinationChanged || deliveryChanged || volumeChanged || quantityChanged))) {
+    const detailsChanged = selection !== service.value || destinationChanged || deliveryChanged || volumeChanged || quantityChanged || inspectionChanged;
+    if (currentStep === confirmationStep || (currentStep === 2 && detailsChanged)) {
       showStep(1, false);
     }
     service.value = selection;
@@ -379,8 +395,13 @@
   window.addEventListener('popstate', syncQuoteFromLocation);
   routeDetails?.addEventListener('invalid', () => { routeDetails.open = true; }, true);
   form.addEventListener('input', ({ target }) => {
-    if (target === volumeField || target === quantityField || target === destinationField || target === deliveryField) {
+    if (target === volumeField || target === quantityField || target === destinationField || target === deliveryField || target === inspectionTypeField) {
       autofilledFields.set(target, null);
+    }
+    if (target === inspectionTypeField) {
+      const url = new URL(location.href);
+      url.searchParams.delete('revision-inspeccion');
+      if (url.href !== location.href) history.replaceState(history.state, '', url);
     }
     if (target === volumeField || target === quantityField) {
       const url = new URL(location.href);
@@ -405,12 +426,14 @@
   service.addEventListener('change', () => {
     if (service.value !== 'logistica') syncPrefill(destinationField, '');
     syncRequestedDelivery(service.value);
+    syncRequestedInspection(service.value, null);
     updateGuidance();
     if (invalidField?.disabled) clearFieldError();
     const url = new URL(location.href);
     if (service.value === defaultService) url.searchParams.delete('servicio');
     else url.searchParams.set('servicio', service.value);
     if (service.value !== 'logistica') url.searchParams.delete('destino');
+    if (service.value !== 'inspeccion') url.searchParams.delete('revision-inspeccion');
     if (service.value !== 'logistica' && !isShipment(service.value)) url.searchParams.delete('entrega');
     if (url.href !== location.href) history.replaceState(history.state, '', url);
   });
@@ -421,7 +444,7 @@
   });
   newButton.addEventListener('click', () => {
     const url = new URL(location.href);
-    for (const key of ['servicio', 'destino', 'entrega', 'volumen', 'cajas']) url.searchParams.delete(key);
+    for (const key of ['servicio', 'destino', 'entrega', 'volumen', 'cajas', 'revision-inspeccion']) url.searchParams.delete(key);
     if (url.href !== location.href) history.replaceState(history.state, '', url);
     renderSummary([]);
     if (routeDetails) routeDetails.open = false;
@@ -467,6 +490,7 @@
 
       const routeParams = new URL(link.href ?? '', location.href).searchParams;
       url.searchParams.set('servicio', requested);
+      url.searchParams.delete('revision-inspeccion');
       const destination = requested === 'logistica' ? readRequestedDestination(routeParams) : '';
       if (destination) url.searchParams.set('destino', destination);
       else url.searchParams.delete('destino');
@@ -489,14 +513,6 @@
     });
   });
 
-  function trackQuoteConversion() {
-    try {
-      if (typeof window.lintrk === 'function') window.lintrk('track', { conversion_id: 32733514 });
-    } catch (error) {
-      console.warn('No se pudo registrar la conversión de LinkedIn:', error);
-    }
-  }
-
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (isSubmitting || currentStep === confirmationStep) return;
@@ -513,7 +529,7 @@
       name: String(data.get('name') ?? '').trim(),
       email: String(data.get('email') ?? '').trim(),
       company: String(data.get('company') ?? '').trim(),
-      message: summaryText
+      message: summaryText + '\n\nAutorización para atender esta solicitud: aceptada (aviso 2026-12-05, ' + new Date().toISOString() + ').'
     };
 
     isSubmitting = true;
@@ -540,11 +556,11 @@
       formControls.forEach((control) => { control.disabled = false; });
     }
 
-    trackQuoteConversion();
     form.reset();
     updateGuidance();
     autofilledFields = new WeakMap();
     setNote();
     showStep(confirmationStep);
+    window.trackErviQuoteConversion?.();
   });
 })();

@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261205-privacidad-pie">
+  <link rel="stylesheet" href="styles.css?v=20261205-pulido">
   <script src="../linkedin-conversion.js?v=20261205-preferencias" defer></script>
   <script src="script.js?v=20261205-preferencias" defer></script>
 </head>
@@ -266,7 +266,7 @@
             <p>Organizamos la compra, la verificación y el embarque desde China, con la coordinación aduanera acordada. Si su carga ya está nacionalizada, también podemos evaluar la operación en destino.</p>
             <a class="text-link" href="../importaciones/index.html">Ver servicios de importación</a>
           </article>
-          <article class="role role--tint">
+          <article class="role">
             <p class="role__lead">Recepción y bodega</p>
             <h3>Almagrario</h3>
             <p>Operador logístico en Colombia desde 1965. Según la sede y el alcance, aporta almacenamiento, control de existencias con Almalogix y preparación de pedidos.</p>
@@ -437,21 +437,31 @@
           <div class="contact__quote-route">
             <h3>¿Ya tiene los datos de la carga?</h3>
             <p>Comparta el estado de su importación, las cantidades y el destino para que podamos revisar el alcance de la propuesta.</p>
-            <a class="button button--light" href="../index.html?servicio=logistica#contacto">Abrir el cotizador detallado</a>
+            <a class="button button--secondary" href="../index.html?servicio=logistica#contacto">Abrir el cotizador detallado</a>
           </div>
           <a class="text-link" href="mailto:comercial@ervi.com.co">comercial@ervi.com.co</a>
         </div>
         <form class="form" id="contactForm" method="post" aria-labelledby="contacto-formulario-titulo" hidden>
           <fieldset>
             <legend id="contacto-formulario-titulo">Solicitar que ERVI me contacte</legend>
-            <label for="nombre">Nombre</label>
-            <input id="nombre" name="nombre" autocomplete="name" pattern=".*\S.*" required>
-            <label for="empresa">Empresa</label>
-            <input id="empresa" name="empresa" autocomplete="organization" pattern=".*\S.*" required>
-            <label for="correo">Correo electrónico</label>
-            <input id="correo" name="correo" type="email" autocomplete="email" required>
-            <label for="telefono">Teléfono <span>(opcional)</span></label>
-            <input id="telefono" name="telefono" type="tel" autocomplete="tel">
+            <div class="form__fields">
+              <div>
+                <label for="nombre">Nombre</label>
+                <input id="nombre" name="nombre" autocomplete="name" pattern=".*\S.*" required>
+              </div>
+              <div>
+                <label for="empresa">Empresa</label>
+                <input id="empresa" name="empresa" autocomplete="organization" pattern=".*\S.*" required>
+              </div>
+              <div>
+                <label for="correo">Correo electrónico</label>
+                <input id="correo" name="correo" type="email" autocomplete="email" required>
+              </div>
+              <div>
+                <label for="telefono">Teléfono <span>(opcional)</span></label>
+                <input id="telefono" name="telefono" type="tel" autocomplete="tel">
+              </div>
+            </div>
           </fieldset>
           <div class="form__privacy" role="group" aria-labelledby="form-privacy-title">
             <h3 id="form-privacy-title">Uso de sus datos</h3>

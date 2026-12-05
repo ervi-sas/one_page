@@ -1,0 +1,173 @@
+.ervi-assistant-launcher, .ervi-assistant {
+  --assistant-inset: max(.8rem, env(safe-area-inset-bottom));
+  position: fixed;
+  inset: auto max(.8rem, env(safe-area-inset-right)) var(--assistant-inset) auto;
+}
+
+.ervi-assistant-launcher {
+  z-index: 6;
+  display: inline-flex;
+  min-height: 2.85rem;
+  align-items: center;
+  gap: .5rem;
+  padding: .48rem .85rem;
+  border: 1px solid var(--purple);
+  border-radius: 2rem;
+  background: var(--paper);
+  color: var(--purple-dark);
+  font-size: .88rem;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgb(36 32 49 / 14%);
+}
+
+.ervi-assistant-launcher:hover { background: var(--tint); }
+.ervi-assistant svg, .ervi-assistant-launcher svg {
+  width: 1.18rem;
+  height: 1.18rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.ervi-assistant {
+  width: min(27rem, calc(100vw - max(.8rem, env(safe-area-inset-left)) - max(.8rem, env(safe-area-inset-right))));
+  height: min(36rem, calc(100dvh - var(--assistant-inset) - max(.8rem, env(safe-area-inset-top))));
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 16px 48px rgb(36 32 49 / 26%);
+}
+
+.ervi-assistant[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.ervi-assistant::backdrop { background: rgb(36 32 49 / 28%); }
+.ervi-assistant__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .35rem .55rem .35rem .9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.ervi-assistant__header h2 {
+  display: flex;
+  align-items: center;
+  gap: .48rem;
+  color: var(--purple-dark);
+  font-size: 1.16rem;
+  letter-spacing: -.025em;
+}
+
+.ervi-assistant__close {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border: 0;
+  border-radius: .55rem;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.ervi-assistant__close:hover { background: var(--tint); }
+.ervi-assistant__log {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  padding: .8rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--tint);
+}
+
+.ervi-assistant__message {
+  width: fit-content;
+  max-width: 95%;
+  padding: .55rem .68rem;
+  align-self: flex-start;
+  border: 1px solid var(--line);
+  border-radius: .7rem .7rem .7rem .25rem;
+  background: var(--paper);
+  font-size: .91rem;
+  overflow-wrap: anywhere;
+}
+
+.ervi-assistant__message[data-from="visitor"] {
+  align-self: flex-end;
+  border-color: #d7cce8;
+  border-radius: .7rem .7rem .25rem .7rem;
+  background: #eee8f6;
+  color: var(--purple-dark);
+}
+
+.ervi-assistant__footer {
+  max-height: min(62dvh, 23rem);
+  padding: .68rem .8rem .75rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--line);
+}
+
+.ervi-assistant__actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.6rem), 1fr));
+  gap: .38rem;
+}
+
+.ervi-assistant__choice, .ervi-assistant__primary {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: .38rem .55rem;
+  border: 1px solid #bfb9cd;
+  border-radius: .5rem;
+  background: var(--paper);
+  color: var(--purple-dark);
+  font-size: .85rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.ervi-assistant__choice:hover { border-color: var(--purple); background: var(--tint); }
+.ervi-assistant__primary { border-color: var(--purple); background: var(--purple); color: var(--paper); }
+.ervi-assistant__primary:hover { border-color: var(--purple-dark); background: var(--purple-dark); }
+.ervi-assistant__composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .32rem .42rem;
+  margin-top: .62rem;
+}
+
+.ervi-assistant__input-label { grid-column: 1 / -1; color: var(--ink); font-size: .85rem; font-weight: 700; }
+.ervi-assistant__composer input {
+  width: 100%;
+  min-width: 0;
+  padding: .44rem .55rem;
+  border: 1px solid #9188a2;
+  border-radius: .5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.ervi-assistant__privacy { grid-column: 1 / -1; color: var(--muted); font-size: .76rem; }
+.ervi-assistant :focus-visible { outline-offset: 2px; }
+
+@media (max-width: 36rem) {
+  body:has(> .ervi-assistant-launcher) > .footer { padding-block-end: 4.5rem; }
+  .ervi-assistant__log, .ervi-assistant__footer { padding-inline: .62rem; }
+}

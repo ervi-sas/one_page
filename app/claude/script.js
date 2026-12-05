@@ -513,6 +513,35 @@
     });
   });
 
+  form.addEventListener('ervi:quote-assistant', (event) => {
+    if (isSubmitting || !event.detail) return;
+    event.preventDefault();
+    const request = event.detail;
+    if (service.value === defaultService && services.has(request.service)) {
+      service.value = request.service;
+      syncRequestedDelivery(service.value, deliveryField?.value);
+    }
+    for (const [field, value] of [
+      [messageField, request.description],
+      [form.elements.namedItem('origin'), request.origin],
+      [destinationField, request.destination],
+    ]) {
+      if (typeof value !== 'string' || field.value.trim()) continue;
+      field.value = value.trim().slice(0, field.maxLength);
+    }
+    updateGuidance();
+    updateDetailValidity();
+    showStep(1, false);
+    setNote();
+
+    const url = new URL(location.href);
+    url.hash = 'contacto';
+    if (service.value !== defaultService) url.searchParams.set('servicio', service.value);
+    if (url.href !== location.href) history.pushState(null, '', url);
+    detailsTitle.focus({ preventScroll: true });
+    detailsTitle.scrollIntoView({ block: 'start' });
+  });
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (isSubmitting || currentStep === confirmationStep) return;

@@ -1,0 +1,59 @@
+.access-page {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+  background: radial-gradient(ellipse at 74% 14%, #efecf5, transparent 62%), #fcfbfd;
+}
+
+.access-header { position: static; }
+.access-return { align-self: center; font-size: .94rem; }
+
+.access-main {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: clamp(2rem, 6vw, 5rem) 1rem;
+}
+
+.access-card {
+  width: min(100%, 30rem);
+  padding: clamp(1.35rem, 5vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--paper);
+  box-shadow: 0 1.15rem 3rem #2420310e;
+}
+
+.access-card h1 {
+  font-size: clamp(2.15rem, 5vw, 3rem);
+  font-weight: 700;
+}
+
+.access-intro { margin: .7rem 0 1.65rem; color: var(--muted); }
+.access-option { display: grid; gap: .55rem; }
+.access-option .button { width: 100%; }
+.access-option p { color: var(--muted); font-size: .94rem; }
+
+.access-corporate {
+  margin-top: 1.35rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line);
+}
+
+.access-corporate .button:disabled {
+  opacity: 1;
+  color: var(--muted);
+  background: var(--tint);
+  border-color: var(--line);
+}
+
+@media (max-width: 38rem) {
+  .access-header .container { width: calc(100% - 2rem); }
+  .access-header .header-inner { gap: .7rem; }
+  .access-main { align-items: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .access-page .button { transition: none; }
+}

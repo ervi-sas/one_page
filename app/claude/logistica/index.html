@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261205-preferencias">
+  <link rel="stylesheet" href="styles.css?v=20261205-privacidad-pie">
   <script src="../linkedin-conversion.js?v=20261205-preferencias" defer></script>
   <script src="script.js?v=20261205-preferencias" defer></script>
 </head>
@@ -470,14 +470,6 @@
       <section class="shell contact__privacy" id="privacidad-solicitudes" aria-labelledby="privacidad-solicitudes-titulo" tabindex="-1">
         <h3 id="privacidad-solicitudes-titulo">Privacidad de las solicitudes</h3>
         <p>ERVI usa los datos del formulario para responder su solicitud de logística. ERVI no vende estos datos. Puede consultarlos, actualizarlos, corregirlos, solicitar su eliminación o retirar la autorización escribiendo a <a class="text-link" href="mailto:comercial@ervi.com.co">comercial@ervi.com.co</a>.</p>
-        <details class="advertising-preferences" hidden>
-          <summary>Preferencias de medición</summary>
-          <p id="aviso-medicion">Puede permitir que LinkedIn use cookies y datos de navegación y del dispositivo para medir anuncios de ERVI. <a class="text-link" href="https://www.linkedin.com/help/linkedin/answer/a7157958">Cómo usa estos datos LinkedIn</a>.</p>
-          <div class="form__consent">
-            <input id="linkedinMeasurement" type="checkbox" aria-describedby="aviso-medicion">
-            <label for="linkedinMeasurement">Permitir medición con LinkedIn</label>
-          </div>
-        </details>
       </section>
     </section>
   </main>
@@ -496,6 +488,14 @@
         <a href="https://ervi.com.co/policies/privacy-policy">Privacidad de la tienda</a>
       </nav>
       <p>© <span id="year">2026</span> ERVI</p>
+      <details class="advertising-preferences" hidden>
+        <summary>Privacidad de anuncios</summary>
+        <p id="aviso-medicion">Si lo autoriza, LinkedIn puede usar cookies y datos del navegador y del dispositivo para medir los anuncios de ERVI. Puede cambiar su elección aquí en cualquier momento. <a class="text-link" href="https://www.linkedin.com/help/linkedin/answer/a7157958">Cómo usa LinkedIn estos datos</a>.</p>
+        <div class="form__consent">
+          <input id="linkedinMeasurement" type="checkbox" aria-describedby="aviso-medicion">
+          <label for="linkedinMeasurement">Autorizar la medición de anuncios</label>
+        </div>
+      </details>
     </div>
   </footer>
 </body>

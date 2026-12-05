@@ -144,11 +144,7 @@
       form.reset();
       setStatus('Recibimos su solicitud. El equipo comercial se pondrá en contacto con usted.', 'success');
 
-      try {
-        if (typeof window.lintrk === 'function') window.lintrk('track', { conversion_id: 32733514 });
-      } catch {
-        // La confirmación del formulario es independiente de la medición.
-      }
+      window.trackErviQuoteConversion?.();
     } catch (error) {
       console.error('Error al enviar la solicitud logística:', error);
       setStatus('No pudimos enviar su solicitud. Por favor, inténtelo de nuevo.', 'error');

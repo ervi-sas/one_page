@@ -1,9 +1,4 @@
 (() => {
-  const copy = document.getElementById('import-copy-template');
-  if (!copy) return;
-
-  const template = document.getElementById('import-supplier-template');
-  const status = document.getElementById('import-copy-status');
   const disclosures = document.querySelectorAll('.import-template[id]');
 
   function revealLinkedDisclosure() {
@@ -14,18 +9,22 @@
 
   revealLinkedDisclosure();
   window.addEventListener('hashchange', revealLinkedDisclosure);
-  copy.hidden = false;
-  copy.addEventListener('click', async () => {
-    status.textContent = '';
-    try {
-      await navigator.clipboard.writeText(template.value);
-      status.textContent = 'Plantilla copiada.';
-    } catch {
-      template.focus();
-      template.select();
-      status.textContent = 'Texto seleccionado. Puede copiarlo desde su dispositivo.';
-    }
-  });
+  for (const copy of document.querySelectorAll('button[data-copy-template]')) {
+    const template = document.getElementById(copy.dataset.copyTemplate);
+    const status = copy.closest('.import-template').querySelector('[role="status"]');
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(template.value);
+        status.textContent = 'Plantilla copiada.';
+      } catch {
+        template.focus();
+        template.select();
+        status.textContent = 'Texto seleccionado. Puede copiarlo desde su dispositivo.';
+      }
+    });
+  }
 })();
 
 (() => {

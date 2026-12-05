@@ -531,9 +531,6 @@ p { color: var(--muted); }
   border-block-start: 1px solid var(--night-line);
 }
 .contact__privacy p { max-width: 77ch; margin-block-start: .5rem; color: var(--on-night); }
-.contact__privacy .advertising-preferences { margin-block-start: .8rem; }
-.contact__privacy .advertising-preferences summary { cursor: pointer; font-weight: 700; }
-.contact__privacy .advertising-preferences .form__consent { margin-block-start: .6rem; }
 .contact__privacy .text-link { color: var(--accent-on-night); }
 .contact__privacy .text-link:hover { color: var(--paper); }
 .contact__privacy:focus-visible, .contact__privacy :focus-visible { outline-color: var(--accent-on-night); }
@@ -542,6 +539,9 @@ p { color: var(--muted); }
 .footer .brand img { width: 6.75rem; }
 .footer__inner { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 1rem 1.4rem; }
 .footer p { font-size: .875rem; }
+.footer .advertising-preferences { flex-basis: 100%; font-size: .9rem; }
+.footer .advertising-preferences summary { width: fit-content; cursor: pointer; }
+.footer .advertising-preferences p { max-width: 34rem; margin-block: .6rem; }
 
 @media (max-width: 63rem) {
   .shell { width: calc(100% - 3rem); }

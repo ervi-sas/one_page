@@ -35,19 +35,6 @@
 .access-option .button { width: 100%; }
 .access-option p { color: var(--muted); font-size: .94rem; }
 
-.access-corporate {
-  margin-top: 1.35rem;
-  padding-top: 1.35rem;
-  border-top: 1px solid var(--line);
-}
-
-.access-corporate .button:disabled {
-  opacity: 1;
-  color: var(--muted);
-  background: var(--tint);
-  border-color: var(--line);
-}
-
 .access-privacy { margin-top: 1.1rem; font-size: .94rem; }
 
 @media (max-width: 38rem) {

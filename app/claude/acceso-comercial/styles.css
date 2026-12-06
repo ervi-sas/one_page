@@ -48,6 +48,8 @@
   border-color: var(--line);
 }
 
+.access-privacy { margin-top: 1.1rem; font-size: .94rem; }
+
 @media (max-width: 38rem) {
   .access-header .container { width: calc(100% - 2rem); }
   .access-header .header-inner { gap: .7rem; }
